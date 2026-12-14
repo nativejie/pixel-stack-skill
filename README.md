@@ -1,10 +1,10 @@
 # pixel-stack-skill：一句话做一台会转的像素车
 
+**中文** | [English](README.en.md)
+
 跟 AI 说「做一台冰淇淋车」，它写一份配方，一条命令切成几十张小图，叠起来就是一台能 360° 转的像素车。同时还给你一张 16 方向的精灵图，任何游戏引擎都能直接贴。
 
 ![转一圈](docs/spin.gif)
-
-English: an agent skill that turns one sentence (or an OBJ / GLB model) into a rotatable pixel-art object, with a 16-direction sprite sheet, sliced layers, and Canvas 2D / Godot 4 runtimes. Node 18+, no dependencies.
 
 车、船、飞机、房子、宝箱、武器都能做。**人物的脸做不好**，会变成方块，人还是得画。
 

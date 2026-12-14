@@ -1,64 +1,64 @@
-# pixel-stack-skill：一句话做一台会转的像素车
+# pixel-stack-skill: one sentence in, a rotatable pixel-art truck out
 
-**中文** | [English](README.en.md)
+**English** | [中文](README.zh-CN.md)
 
-跟 AI 说「做一台冰淇淋车」，它写一份配方，一条命令切成几十张小图，叠起来就是一台能 360° 转的像素车。同时还给你一张 16 方向的精灵图，任何游戏引擎都能直接贴。
+Tell your AI agent "make an ice cream truck". It writes a recipe, and one command cuts that recipe into dozens of small images. Stack them and you get a pixel truck that turns a full 360°. You also get a 16-direction sprite sheet that any game engine can draw as is.
 
-![转一圈](docs/spin.gif)
+![A full turn](docs/spin.gif)
 
-车、船、飞机、房子、宝箱、武器都能做。**人物的脸做不好**，会变成方块，人还是得画。
+It works for cars, boats, aircraft, buildings, chests and weapons. **It is bad at faces**: people come out blocky, so draw those by hand.
 
-只要 Node 18 以上，不用装别的包，也不用 3D 引擎。
+You need Node 18 or later. There are no packages to install and no 3D engine.
 
-## 你会拿到什么
+## What you get
 
-16 个方向的精灵图，`*_dirs16.png`：
+A 16-direction sprite sheet, `*_dirs16.png`:
 
-![十六方向](docs/dirs16.png)
+![Sixteen directions](docs/dirs16.png)
 
-六个角度的检查图，`*_preview.png`。AI 会自己看这张图，哪里不对就改配方再切：
+A check sheet with six views, `*_preview.png`. The agent looks at this image itself, fixes the recipe if something is off, and cuts again:
 
-![检查图](docs/preview.png)
+![Check sheet](docs/preview.png)
 
-墙、屋顶、地面不用一块块画，配方里写个名字就自动铺上花纹：木板、砖、瓦、石头、草、树叶、铁皮、布、粗糙面。
+Walls, roofs and ground do not have to be drawn block by block. Name a texture in the recipe and it is laid for you: wood, bricks, tiles, stone, grass, leaves, metal, cloth or rough.
 
-![小屋和九种花纹](docs/textures.png)
+![A cottage and the nine textures](docs/textures.png)
 
-另外还有切片条（`*_strip.png`）、发光层、地面影子和一份 `*_meta.json`。
+You also get the slice strip (`*_strip.png`), a ground shadow, a glow layer if anything lights up, and a `*_meta.json`.
 
-## 安装
+## Install
 
-把整个文件夹放进你用的 AI 工具的 skills 文件夹。以 Claude Code 为例：
+Put the whole folder in your agent's skills folder. For Claude Code:
 
 ```bash
 git clone https://github.com/nativejie/pixel-stack-skill ~/.claude/skills/pixel-stack-skill
 ```
 
-Codex、WorkBuddy 这类能读 SKILL.md 的工具，放进它们自己的 skills 文件夹就行。目前只在 Claude Code 里完整跑过。
+For Codex, WorkBuddy or any other tool that reads `SKILL.md`, use that tool's own skills folder. So far it has only been run end to end in Claude Code. `SKILL.md` and the recipe guide are written in Chinese, which agents read fine, and you can ask in English.
 
-装好以后直接说：
+Then just say:
 
-> 做一台冰淇淋车，要能转
+> Make an ice cream truck I can rotate
 
-## 不用 AI 也能跑
+## Use it without an agent
 
 ```bash
 node scripts/bake_stack.mjs examples/ice_cream_truck.stack.json --out out/ice_cream_truck --dirs 16
 ```
 
-手上有现成的 3D 模型，OBJ 和没压缩过的 GLB 可以直接切：
+If you already have a 3D model, OBJ and uncompressed GLB files can be cut directly:
 
 ```bash
-node scripts/bake_stack.mjs 模型.glb --out out/模型 --size 48 --layers 48 --dirs 16
+node scripts/bake_stack.mjs model.glb --out out/model --size 48 --layers 48 --dirs 16
 ```
 
-## 放进游戏
+## Put it in a game
 
-- **满屏很多个**：贴 16 方向图。之前在一台 Mac 的 Chrome 里测过 300 辆车同屏，约 2 毫秒一帧。
-- **主角**：一层一层叠，能压弯、低头、散成一地纸片。网页用 `runtime/stack2d-engine.js`，Godot 4 用 `templates/GodotSpriteStack.gd`。
+- **Lots of them on screen:** draw the 16-direction sheet. In Chrome on one Mac, 300 trucks took about 2 ms per frame.
+- **The hero object:** draw it layer by layer, so it can lean into turns, dip its nose, or burst into loose sheets. Use `runtime/stack2d-engine.js` on the web and `templates/GodotSpriteStack.gd` in Godot 4.
 
-例子在 `examples/`，起一个静态服务器打开 `examples/viewer.html` 就能看。配方怎么写见 [references/voxel-recipe-spec.md](references/voxel-recipe-spec.md)。
+The examples are in `examples/`. Start any static file server in this folder and open `examples/viewer.html`. The recipe format is in [references/voxel-recipe-spec.md](references/voxel-recipe-spec.md) (Chinese).
 
-## 许可
+## License
 
-MIT。做出来的图随便用，商用也行。
+MIT. Use the images you make however you like, including commercially.

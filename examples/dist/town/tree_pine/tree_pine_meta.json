@@ -1,0 +1,45 @@
+{
+  "name": "tree_pine",
+  "kit": "1.3",
+  "sliceWidth": 32,
+  "sliceHeight": 32,
+  "layers": 54,
+  "frames": 1,
+  "lights": 8,
+  "fps": 8,
+  "stripWidth": 1728,
+  "stripHeight": 256,
+  "stripImage": "tree_pine_strip.png",
+  "emissiveImage": null,
+  "shadowImage": "tree_pine_shadow.png",
+  "defaultScale": 5,
+  "defaultHover": 0,
+  "previewImage": "tree_pine_preview.png",
+  "directions": {
+    "image": "tree_pine_dirs16.png",
+    "count": 16,
+    "rows": 1,
+    "cellWidth": 30,
+    "cellHeight": 46,
+    "anchorX": 15,
+    "anchorY": 43,
+    "order": "第 0 列车头朝屏幕上方（背对镜头），往右每列顺时针转 360/count 度",
+    "shadow": {
+      "image": "tree_pine_dirs16_shadow.png",
+      "cellWidth": 43,
+      "cellHeight": 19,
+      "anchorX": 9,
+      "anchorY": 13
+    }
+  },
+  "stats": {
+    "solidVoxels": 9808,
+    "emissiveVoxels": 0
+  },
+  "qa": {
+    "ok": true,
+    "notes": [],
+    "parts": 1,
+    "brightness": 101
+  }
+}

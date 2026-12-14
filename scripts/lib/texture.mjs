@@ -44,6 +44,16 @@ export const TEXTURES = {
   rough: { say: "粗糙面：灰泥、沙地、雪、铁锈", f: ({ p, s, seed }) => { const a = h2(fl(p[0] / (4 * s)), fl(p[1] / (4 * s)), fl(p[2] / (3 * s)) + seed), b = h2(p[0] + p[2] * 31, p[1], seed); return (a < 0.25 ? -0.8 : a > 0.8 ? 0.6 : 0) + (b < 0.1 ? -1 : b > 0.93 ? 0.9 : 0); } },
 };
 
+// 积雪：从天上往下看得见的顶面换成雪，边上随机挂下来一格。屋檐底下、发光的东西不落雪
+export function coverSnow(g) {
+  const { sx, sy, sz } = g;
+  for (let y = 0; y < sy; y++) for (let x = 0; x < sx; x++) for (let z = sz - 1; z >= 0; z--) {
+    const i = g.idx(x, y, z); if (!g.data[i]) continue; if (g.meta[i] & 1) break;
+    const n = h2(x, y, z), c = n < 0.14 ? 0xdbe6f2 : n > 0.8 ? 0xffffff : 0xf0f5fb; g.data[i] = (0xff000000 | c) >>> 0; g.meta[i] &= ~2;
+    if (z && g.data[i - sx * sy] && !(g.meta[i - sx * sy] & 1) && h2(x >> 1, y >> 1, 9) < 0.45) g.data[i - sx * sy] = 0xffe4ecf6; break;
+  }
+}
+
 export const texOf = (op) => { if (!op.texture) return null; const t = typeof op.texture === "string" ? { name: op.texture } : op.texture; return { scale: 1, strength: 1, turn: false, ...t }; };
 
 // 这一格在零件表面上的位置：屋顶、柱子、墙各有各的铺法

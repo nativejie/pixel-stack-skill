@@ -1,0 +1,26 @@
+{
+  "name": "house_blue", "size": [60,60,47],
+  "palette": {"stone":"#9aa0aa","brick":"#cf7a58","beam":"#7d5334","door":"#a86a3c","gold":"#f0c04a","glow":"#ffd67a","red":"#ec4a55","tile":"#4d83a8","ridge":"#8a5c3a"},
+  "ops": [
+    {"note":"石头墙根","type":"box","from":[12,15,0],"to":[47,46,4],"color":"stone","texture":"stone"},
+    {"note":"砖墙","type":"box","from":[13,16,5],"to":[46,45,20],"color":"brick","texture":"bricks"},
+    {"note":"四角木柱","type":"box","from":[12,15,5],"to":[14,17,21],"color":"beam","mirrorX":true,"texture":{"name":"wood","turn":true}},
+    {"type":"box","from":[12,44,5],"to":[14,46,21],"color":"beam","mirrorX":true,"texture":{"name":"wood","turn":true}},
+    {"note":"门","type":"box","from":[25,14,0],"to":[32,15,14],"color":"door","texture":{"name":"wood","turn":true,"scale":0.75}},
+    {"note":"门框","type":"box","from":[24,14,15],"to":[33,15,16],"color":"beam"},
+    {"note":"门把手","type":"box","from":[31,13,6],"to":[31,13,7],"color":"gold","metallic":true},
+    {"note":"正面两扇窗","type":"box","from":[16,14,8],"to":[22,15,15],"color":"beam","mirrorX":true},
+    {"type":"box","from":[17,13,9],"to":[21,14,14],"color":"glow","emissive":true,"mirrorX":true},
+    {"type":"box","from":[19,13,9],"to":[19,13,14],"color":"beam","mirrorX":true},
+    {"note":"窗台花箱","type":"box","from":[16,12,6],"to":[22,14,7],"color":"beam","mirrorX":true},
+    {"type":"box","from":[16,12,8],"to":[16,13,8],"color":"red","mirrorX":true,"repeat":{"n":4,"step":[2,0,0]}},
+    {"note":"侧面窗","type":"box","from":[11,26,8],"to":[12,35,16],"color":"beam","mirrorX":true},
+    {"type":"box","from":[10,27,9],"to":[11,34,15],"color":"glow","emissive":true,"mirrorX":true},
+    {"type":"box","from":[10,30,9],"to":[10,31,15],"color":"beam","mirrorX":true},
+    {"note":"屋顶","type":"taperBox","cx":29.5,"cy":30.5,"z0":21,"z1":38,"rx0":20.5,"ry0":19.5,"rx1":10,"ry1":1.2,"color":"tile","texture":"tiles"},
+    {"note":"屋脊","type":"box","from":[19,29,38],"to":[40,32,39],"color":"ridge","texture":{"name":"wood","scale":0.75}},
+    {"note":"烟囱","type":"box","from":[39,36,21],"to":[45,42,42],"color":"brick","texture":"bricks"},
+    {"type":"box","from":[38,35,43],"to":[46,43,44],"color":"stone"},
+    {"type":"clearBox","from":[40,37,43],"to":[44,41,44]}
+  ]
+}

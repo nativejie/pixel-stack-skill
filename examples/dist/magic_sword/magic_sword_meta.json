@@ -1,14 +1,14 @@
 {
   "name": "magic_sword",
-  "kit": "1.2",
+  "kit": "1.3",
   "sliceWidth": 40,
   "sliceHeight": 40,
   "layers": 48,
   "frames": 1,
-  "lights": 16,
+  "lights": 32,
   "fps": 8,
   "stripWidth": 1920,
-  "stripHeight": 640,
+  "stripHeight": 1280,
   "stripImage": "magic_sword_strip.png",
   "emissiveImage": "magic_sword_emissive.png",
   "shadowImage": "magic_sword_shadow.png",
@@ -52,7 +52,15 @@
     "cellHeight": 54,
     "anchorX": 22,
     "anchorY": 41,
-    "order": "第 0 列车头朝屏幕上方（背对镜头），往右每列顺时针转 360/count 度"
+    "order": "第 0 列车头朝屏幕上方（背对镜头），往右每列顺时针转 360/count 度",
+    "shadow": {
+      "image": "magic_sword_dirs16_shadow.png",
+      "cellWidth": 57,
+      "cellHeight": 29,
+      "anchorX": 20,
+      "anchorY": 17
+    },
+    "glowImage": "magic_sword_dirs16_glow.png"
   },
   "stats": {
     "solidVoxels": 7532,

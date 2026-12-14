@@ -1,0 +1,10 @@
+{
+  "name": "tree_pine", "size": [32,32,54],
+  "palette": {"trunk":"#70492f","a":"#2f7a58","b":"#3a8b62","c":"#49a072"},
+  "ops": [
+    {"type":"cylinderZ","cx":15.5,"cy":15.5,"z0":0,"z1":12,"r":2.2,"color":"trunk","texture":{"name":"wood","turn":true}},
+    {"type":"cone","cx":15.5,"cy":15.5,"z0":8,"z1":26,"r0":14,"r1":5,"color":"a","texture":"leaves"},
+    {"type":"cone","cx":15.5,"cy":15.5,"z0":21,"z1":38,"r0":11.5,"r1":3.5,"color":"b","texture":"leaves"},
+    {"type":"cone","cx":15.5,"cy":15.5,"z0":33,"z1":51,"r0":8.5,"r1":0.6,"color":"c","texture":"leaves"}
+  ]
+}

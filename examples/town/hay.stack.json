@@ -1,0 +1,8 @@
+{
+  "name": "hay", "size": [26,22,18],
+  "palette": {"straw":"#e8bd5a","dark":"#c99a3c"},
+  "ops": [
+    {"type":"cylinderX","cy":10.5,"cz":8,"x0":2,"x1":23,"r":8.4,"color":"straw","texture":"rough"},
+    {"type":"box","from":[6,0,0],"to":[7,21,17],"color":"dark","paint":true,"mirrorX":true}
+  ]
+}

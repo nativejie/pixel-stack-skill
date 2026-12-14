@@ -1,0 +1,54 @@
+{
+  "name": "train_car",
+  "kit": "1.3",
+  "sliceWidth": 30,
+  "sliceHeight": 44,
+  "layers": 28,
+  "frames": 1,
+  "lights": 8,
+  "fps": 8,
+  "stripWidth": 840,
+  "stripHeight": 352,
+  "stripImage": "train_car_strip.png",
+  "emissiveImage": "train_car_emissive.png",
+  "shadowImage": "train_car_shadow.png",
+  "defaultScale": 4.6,
+  "defaultHover": 0,
+  "glowLayers": [
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "previewImage": "train_car_preview.png",
+  "directions": {
+    "image": "train_car_dirs32.png",
+    "count": 32,
+    "rows": 1,
+    "cellWidth": 34,
+    "cellHeight": 34,
+    "anchorX": 17,
+    "anchorY": 26,
+    "order": "第 0 列车头朝屏幕上方（背对镜头），往右每列顺时针转 360/count 度",
+    "shadow": {
+      "image": "train_car_dirs32_shadow.png",
+      "cellWidth": 43,
+      "cellHeight": 22,
+      "anchorX": 14,
+      "anchorY": 14
+    },
+    "glowImage": "train_car_dirs32_glow.png"
+  },
+  "stats": {
+    "solidVoxels": 14268,
+    "emissiveVoxels": 1944
+  },
+  "qa": {
+    "ok": true,
+    "notes": [],
+    "parts": 1,
+    "brightness": 113
+  }
+}

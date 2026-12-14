@@ -24,7 +24,21 @@ Walls, roofs and ground do not have to be drawn block by block. Name a texture i
 
 ![A cottage and the nine textures](docs/textures.png)
 
-You also get the slice strip (`*_strip.png`), a ground shadow, a glow layer if anything lights up, and a `*_meta.json`.
+Parts cast shadows on each other: the eaves darken the wall, the cone darkens the truck roof. The sprite sheet comes with a matching ground-shadow sheet, so things look like they stand on the floor.
+
+You also get the slice strip (`*_strip.png`), a glow layer if anything lights up, and a `*_meta.json`.
+
+## The example page is a small town
+
+![Pixel Town by day, at night and in snow](docs/town.png)
+
+Drive the truck, fly the helicopter, switch to night, rain or snow, turn the whole view. Run into a bench and it falls to pieces, then puts itself back together. Click any house or car to pull its layers apart. Everything in it was cut by this skill; the code is in `examples/town/`.
+
+To open it, run this in the repo folder, then go to `http://localhost:8000/examples/viewer.html`:
+
+```bash
+python3 -m http.server 8000
+```
 
 ## Install
 
@@ -54,10 +68,10 @@ node scripts/bake_stack.mjs model.glb --out out/model --size 48 --layers 48 --di
 
 ## Put it in a game
 
-- **Lots of them on screen:** draw the 16-direction sheet. In Chrome on one Mac, 300 trucks took about 2 ms per frame.
+- **Lots of them on screen:** draw the 16-direction sheet. In Chrome on one Mac, 300 trucks took about 2 ms per frame (measured before the shadow sheet was added, which is one more draw each).
 - **The hero object:** draw it layer by layer, so it can lean into turns, dip its nose, or burst into loose sheets. Use `runtime/stack2d-engine.js` on the web and `templates/GodotSpriteStack.gd` in Godot 4.
 
-The examples are in `examples/`. Start any static file server in this folder and open `examples/viewer.html`. The recipe format is in [references/voxel-recipe-spec.md](references/voxel-recipe-spec.md) (Chinese).
+All the recipes are in `examples/` and `examples/town/`. The recipe format is in [references/voxel-recipe-spec.md](references/voxel-recipe-spec.md) (Chinese).
 
 ## License
 

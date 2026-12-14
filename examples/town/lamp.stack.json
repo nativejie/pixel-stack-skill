@@ -1,0 +1,11 @@
+{
+  "name": "lamp", "size": [14,14,40],
+  "palette": {"iron":"#7488a3","glow":"#fff0b0","cap":"#8398b4"},
+  "ops": [
+    {"type":"cylinderZ","cx":6.5,"cy":6.5,"z0":0,"z1":2,"r":3.2,"color":"iron"},
+    {"type":"cylinderZ","cx":6.5,"cy":6.5,"z0":3,"z1":28,"r":1.2,"color":"iron"},
+    {"type":"box","from":[3,3,28],"to":[10,10,29],"color":"iron"},
+    {"type":"box","from":[4,4,30],"to":[9,9,35],"color":"glow","emissive":true},
+    {"type":"taperBox","cx":6.5,"cy":6.5,"z0":36,"z1":39,"rx0":4.5,"ry0":4.5,"rx1":0.8,"ry1":0.8,"color":"cap"}
+  ]
+}

@@ -1,14 +1,14 @@
 {
   "name": "shrine",
-  "kit": "1.2",
+  "kit": "1.3",
   "sliceWidth": 48,
   "sliceHeight": 48,
   "layers": 52,
   "frames": 1,
-  "lights": 16,
+  "lights": 32,
   "fps": 8,
   "stripWidth": 2496,
-  "stripHeight": 768,
+  "stripHeight": 1536,
   "stripImage": "shrine_strip.png",
   "emissiveImage": "shrine_emissive.png",
   "shadowImage": "shrine_shadow.png",
@@ -40,7 +40,15 @@
     "cellHeight": 56,
     "anchorX": 25,
     "anchorY": 42,
-    "order": "第 0 列车头朝屏幕上方（背对镜头），往右每列顺时针转 360/count 度"
+    "order": "第 0 列车头朝屏幕上方（背对镜头），往右每列顺时针转 360/count 度",
+    "shadow": {
+      "image": "shrine_dirs16_shadow.png",
+      "cellWidth": 63,
+      "cellHeight": 31,
+      "anchorX": 22,
+      "anchorY": 19
+    },
+    "glowImage": "shrine_dirs16_glow.png"
   },
   "stats": {
     "solidVoxels": 22851,

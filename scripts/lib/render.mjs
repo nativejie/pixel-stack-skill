@@ -26,9 +26,26 @@ export function analyse(g) {
   return { nx, ny, top, ao, rim };
 }
 
+// 投影：从每个露在外面的体素往光的方向走，碰到别的零件就是在影子里。屋檐在墙上、烟囱在屋顶上、树在草地上的影子都从这来
+const SUN = 0.95; // 光有多高，越大影子越短
+export function castShadow(g, info, lx, ly) {
+  const { sx, sy, sz } = g, out = new Uint8Array(g.data.length), m = Math.hypot(lx, ly, SUN), ux = lx / m, uy = ly / m, uz = SUN / m;
+  for (let z = 0; z < sz; z++) for (let y = 0; y < sy; y++) for (let x = 0; x < sx; x++) {
+    const i = g.idx(x, y, z); if (!g.data[i] || g.meta[i] & 1) continue;
+    const top = info.top[i], a = info.nx[i], b = info.ny[i]; if (!top && a * lx + b * ly <= 0.05) continue; // 背光的面本来就暗，不再叠影子
+    if (!top && g.get(x + 1, y, z) && g.get(x - 1, y, z) && g.get(x, y + 1, z) && g.get(x, y - 1, z)) continue;
+    const X = x + 0.5 + (top ? 0 : a * 1.1), Y = y + 0.5 + (top ? 0 : b * 1.1), Z = z + 0.5 + (top ? 1 : 0.3);
+    for (let t = 1.2; ; t += 0.8) {
+      const u = Math.floor(X + ux * t), v = Math.floor(Y + uy * t), w = Math.floor(Z + uz * t); if (!g.inBounds(u, v, w)) break;
+      const j = g.idx(u, v, w); if (g.data[j] && !(g.meta[j] & 1)) { out[i] = 1; break; }
+    }
+  }
+  return out;
+}
+
 // 按某个朝向的光给所有切片上色，排成一条：宽 sx*sz，高 sy
 export function shade(g, info, angle, out, row = 0, W = g.sx * g.sz) {
-  const { sx, sy, sz } = g, c = Math.cos(-angle), s = Math.sin(-angle), lx = LIGHT[0] * c - LIGHT[1] * s, ly = LIGHT[0] * s + LIGHT[1] * c;
+  const { sx, sy, sz } = g, c = Math.cos(-angle), s = Math.sin(-angle), lx = LIGHT[0] * c - LIGHT[1] * s, ly = LIGHT[0] * s + LIGHT[1] * c, dark = info.cast === false ? null : castShadow(g, info, lx, ly);
   for (let z = 0; z < sz; z++) for (let y = 0; y < sy; y++) for (let x = 0; x < sx; x++) {
     const i = g.idx(x, y, z), v = g.data[i]; if (!v) continue;
     const f = g.meta[i], p = ((row + y) * W + z * sx + x) * 4;
@@ -37,6 +54,7 @@ export function shade(g, info, angle, out, row = 0, W = g.sx * g.sz) {
       const metal = f & 2, d = info.nx[i] * lx + info.ny[i] * ly;
       let k = info.top[i] ? 1.04 + (info.rim[i] ? (metal ? 0.2 : 0.11) : 0) : 0.8 + d * (metal ? 0.34 : 0.27);
       k *= (f & 4 ? 1 : info.ao[i]) * (0.93 + 0.1 * (sz > 1 ? z / (sz - 1) : 1));
+      if (dark?.[i]) k *= info.top[i] ? 0.66 : 0.7;
       k = clamp(Math.round(k * 14) / 14, 0.3, 1.36); // 明暗分成十几档，像素画的色阶感，图也小
       const warm = Math.max(0, k - 1) * 30, cool = Math.max(0, 0.85 - k) * 26; // 亮处偏暖、暗处偏冷
       r = r * k + warm - cool * 0.5; gg = gg * k + warm * 0.6; b = b * k - warm * 0.2 + cool;
@@ -122,13 +140,52 @@ function ink(c) {
   const src = Buffer.from(c.buf), on = (x, y) => x >= 0 && y >= 0 && x < c.w && y < c.h && src[(y * c.w + x) * 4 + 3];
   for (let y = 0; y < c.h; y++) for (let x = 0; x < c.w; x++) if (!on(x, y) && (on(x + 1, y) || on(x - 1, y) || on(x, y + 1) || on(x, y - 1))) { const t = (y * c.w + x) * 4; c.buf[t] = 30; c.buf[t + 1] = 26; c.buf[t + 2] = 34; c.buf[t + 3] = 255; }
 }
-export function directionSheet(grids, infos, { dirs = 16, px = 1, outline = true, tilt = 0.56 } = {}) {
+// 地面影子：和方向图一格对一格，单独一张半透明图，先画影子再画东西
+export function shadowSheet(grids, { dirs = 16, px = 1, tilt = 0.56 } = {}) {
+  const cells = []; let l = 1, r = 1, u = 1, b = 1;
+  for (const g of grids) for (let d = 0; d < dirs; d++) {
+    const a = (d / dirs) * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a), lx = LIGHT[0] * ca + LIGHT[1] * sa, ly = -LIGHT[0] * sa + LIGHT[1] * ca, on = [];
+    const R = Math.ceil((Math.hypot(g.sx, g.sy) / 2 + (g.sz * Math.hypot(...LIGHT)) / SUN) * px) + 2;
+    for (let Y = Math.floor(-R * tilt); Y <= R * tilt; Y++) for (let X = -R; X <= R; X++) {
+      const dx = (X + 0.5) / px, dy = (Y + 0.5) / (px * tilt), x = dx * ca + dy * sa + g.sx / 2, y = -dx * sa + dy * ca + g.sy / 2; let hit = 0;
+      for (let z = 0; z < g.sz; z += 0.5) { const j = [Math.floor(x + (lx / SUN) * z), Math.floor(y + (ly / SUN) * z), Math.floor(z)]; if (g.get(...j) && !(g.meta[g.idx(...j)] & 1)) { hit = 1; break; } }
+      if (hit) { on.push(X, Y); l = Math.max(l, -X); r = Math.max(r, X + 1); u = Math.max(u, -Y); b = Math.max(b, Y + 1); }
+    }
+    cells.push(on);
+  }
+  const w = l + r, h = u + b, S = canvas(w * dirs, h * grids.length);
+  cells.forEach((on, i) => { for (let k = 0; k < on.length; k += 2) { const t = ((Math.floor(i / dirs) * h + u + on[k + 1]) * S.w + (i % dirs) * w + l + on[k]) * 4; S.buf[t] = 24; S.buf[t + 1] = 22; S.buf[t + 2] = 40; S.buf[t + 3] = 88; } });
+  return { ...S, cellWidth: w, cellHeight: h, anchorX: l, anchorY: u };
+}
+// 整张图收成 n 种颜色，描边不动。先挑用得多、又离已选颜色最远的，小面积的亮色不会被吃掉；再挪到各自那堆的中间
+export function limit(buf, n) {
+  const px = new Uint32Array(buf.buffer, buf.byteOffset, buf.length >> 2), use = new Map(), INK = 0xff221a1e;
+  for (const v of px) if (v >>> 24 && v !== INK) use.set(v, (use.get(v) || 0) + 1);
+  const m = use.size; if (m <= n) return;
+  const key = [...use.keys()], wt = [...use.values()].map(Math.sqrt), P = key.map((v) => { const r = v & 255, g = (v >> 8) & 255, b = (v >> 16) & 255; return [0.3 * r + 0.59 * g + 0.11 * b, (r - g) * 0.9, (g - b) * 0.6, r, g, b]; }); // 亮度、偏红偏绿、偏黄偏蓝
+  const dist = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2, near = new Float64Array(m).fill(1e30), own = new Uint16Array(m);
+  const pal = []; let pick = wt.indexOf(Math.max(...wt));
+  while (pal.length < n) { const c = P[pick]; pal.push(c); let best = -1; for (let i = 0; i < m; i++) { const d = dist(P[i], c); if (d < near[i]) near[i] = d; const s = near[i] * wt[i]; if (s > best) { best = s; pick = i; } } }
+  for (let round = 0; round < 5; round++) {
+    const sum = pal.map(() => [0, 0, 0, 0, 0, 0, 0]);
+    for (let i = 0; i < m; i++) { let b = 1e30; for (let k = 0; k < pal.length; k++) { const d = dist(P[i], pal[k]); if (d < b) { b = d; own[i] = k; } } const t = sum[own[i]]; for (let q = 0; q < 6; q++) t[q] += P[i][q] * wt[i]; t[6] += wt[i]; }
+    if (round < 4) sum.forEach((t, k) => { if (t[6]) pal[k] = t.slice(0, 6).map((v) => v / t[6]); });
+  }
+  const to = new Map(key.map((v, i) => { const c = pal[own[i]]; return [v, (0xff000000 | (Math.round(c[5]) << 16) | (Math.round(c[4]) << 8) | Math.round(c[3])) >>> 0]; }));
+  for (let i = 0; i < px.length; i++) { const t = to.get(px[i]); if (t !== undefined) px[i] = t; }
+}
+export function directionSheet(grids, infos, { dirs = 16, px = 1, outline = true, tilt = 0.56, colors = 0 } = {}) {
   const K = 4, cells = [];
   grids.forEach((g, f) => {
     for (let d = 0; d < dirs; d++) {
       const angle = (d / dirs) * Math.PI * 2, big = reach(g, px * K), w = Math.ceil(big.w / K), h = Math.ceil(big.h / K), cx = Math.floor(w / 2), cy = h - Math.floor(w / 2);
       compose(big, shaded(g, infos[f], angle), g, { angle, scale: px * K, tilt, cx: cx * K, cy: cy * K });
-      const c = shrink(big, K, w, h); if (outline) ink(c); cells.push({ c, ax: cx + 1, ay: cy + 1, k: bbox(c) });
+      const c = shrink(big, K, w, h); let lit = null;
+      if (g.meta.some((m) => m & 1)) { // 再画一遍黑白的：发光的白、别的黑，缩完是白的那几格就是夜里会亮的
+        const mask = Buffer.alloc(g.sx * g.sz * g.sy * 4); for (let i = 0; i < g.data.length; i++) if (g.data[i]) { const x = i % g.sx, y = Math.floor(i / g.sx) % g.sy, z = Math.floor(i / (g.sx * g.sy)), p = (y * g.sx * g.sz + z * g.sx + x) * 4; mask.fill(g.meta[i] & 1 ? 255 : 0, p, p + 3); mask[p + 3] = 255; }
+        const bw = { ...big, buf: Buffer.alloc(big.buf.length) }; compose(bw, mask, g, { angle, scale: px * K, tilt, cx: cx * K, cy: cy * K }); lit = shrink(bw, K, w, h);
+      }
+      if (outline) ink(c); cells.push({ c, lit, ax: cx + 1, ay: cy + 1, k: bbox(c) });
     }
   });
   let l = 0, r = 0, u = 0, b = 0;
@@ -138,5 +195,8 @@ export function directionSheet(grids, infos, { dirs = 16, px = 1, outline = true
     if (!q.k) return; const ox = (i % dirs) * w + l - q.ax, oy = Math.floor(i / dirs) * h + u - q.ay;
     for (let y = q.k[1]; y < q.k[3]; y++) q.c.buf.copy(S.buf, ((oy + y) * S.w + ox + q.k[0]) * 4, (y * q.c.w + q.k[0]) * 4, (y * q.c.w + q.k[2]) * 4);
   });
-  return { ...S, cellWidth: w, cellHeight: h, anchorX: l, anchorY: u };
+  if (colors) limit(S.buf, colors);
+  let glow = null;
+  if (cells.some((q) => q.lit)) { glow = Buffer.alloc(S.buf.length); cells.forEach((q, i) => { if (!q.lit || !q.k) return; const ox = (i % dirs) * w + l - q.ax, oy = Math.floor(i / dirs) * h + u - q.ay; for (let y = q.k[1]; y < q.k[3]; y++) for (let x = q.k[0]; x < q.k[2]; x++) if (q.lit.buf[(y * q.c.w + x) * 4] > 128) { const t = ((oy + y) * S.w + ox + x) * 4; S.buf.copy(glow, t, t, t + 4); } }); }
+  return { ...S, glow, cellWidth: w, cellHeight: h, anchorX: l, anchorY: u };
 }

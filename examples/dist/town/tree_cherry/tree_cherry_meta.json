@@ -1,0 +1,45 @@
+{
+  "name": "tree_cherry",
+  "kit": "1.3",
+  "sliceWidth": 34,
+  "sliceHeight": 34,
+  "layers": 44,
+  "frames": 1,
+  "lights": 8,
+  "fps": 8,
+  "stripWidth": 1496,
+  "stripHeight": 272,
+  "stripImage": "tree_cherry_strip.png",
+  "emissiveImage": null,
+  "shadowImage": "tree_cherry_shadow.png",
+  "defaultScale": 5,
+  "defaultHover": 0,
+  "previewImage": "tree_cherry_preview.png",
+  "directions": {
+    "image": "tree_cherry_dirs16.png",
+    "count": 16,
+    "rows": 1,
+    "cellWidth": 32,
+    "cellHeight": 40,
+    "anchorX": 16,
+    "anchorY": 37,
+    "order": "第 0 列车头朝屏幕上方（背对镜头），往右每列顺时针转 360/count 度",
+    "shadow": {
+      "image": "tree_cherry_dirs16_shadow.png",
+      "cellWidth": 37,
+      "cellHeight": 18,
+      "anchorX": 3,
+      "anchorY": 15
+    }
+  },
+  "stats": {
+    "solidVoxels": 9016,
+    "emissiveVoxels": 0
+  },
+  "qa": {
+    "ok": true,
+    "notes": [],
+    "parts": 1,
+    "brightness": 176
+  }
+}

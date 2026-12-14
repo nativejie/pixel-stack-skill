@@ -1,0 +1,20 @@
+{
+  "name": "lighthouse", "size": [44,44,88],
+  "palette": {"rock":"#8d8f96","white":"#fbf3e4","red":"#dc5348","dark":"#4a5162","glow":"#fff0a8","frame":"#5b4033","door":"#4f7f9a","gold":"#f0c04a"},
+  "ops": [
+    {"type":"cone","cx":21.5,"cy":21.5,"z0":0,"z1":8,"r0":20.5,"r1":13,"color":"rock","texture":"stone"},
+    {"type":"cone","cx":21.5,"cy":21.5,"z0":6,"z1":62,"r0":12,"r1":7.6,"color":"white"},
+    {"type":"box","from":[0,0,18],"to":[43,43,28],"color":"red","paint":true},
+    {"type":"box","from":[0,0,40],"to":[43,43,50],"color":"red","paint":true},
+    {"type":"cylinderZ","cx":21.5,"cy":21.5,"z0":63,"z1":65,"r":10.6,"color":"dark"},
+    {"type":"cylinderZ","cx":21.5,"cy":21.5,"z0":66,"z1":75,"r":5.6,"color":"glow","emissive":true},
+    {"type":"cylinderZ","cx":28,"cy":21.5,"z0":66,"z1":75,"r":0.8,"color":"dark","radial":{"n":6,"cx":21.5,"cy":21.5}},
+    {"type":"cylinderZ","cx":31,"cy":21.5,"z0":66,"z1":68,"r":0.6,"color":"dark","radial":{"n":12,"cx":21.5,"cy":21.5}},
+    {"type":"cone","cx":21.5,"cy":21.5,"z0":76,"z1":84,"r0":8.4,"r1":0.8,"color":"red"},
+    {"type":"box","from":[21,21,84],"to":[22,22,87],"color":"gold"},
+    {"type":"box","from":[17,8,8],"to":[26,14,21],"color":"frame"},
+    {"type":"box","from":[18,8,8],"to":[25,9,19],"color":"door","texture":{"name":"wood","turn":true}},
+    {"type":"box","from":[19,11,32],"to":[24,14,39],"color":"frame"},
+    {"type":"box","from":[20,10,33],"to":[23,12,38],"color":"glow","emissive":true}
+  ]
+}

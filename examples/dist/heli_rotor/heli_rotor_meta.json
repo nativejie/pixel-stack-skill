@@ -1,14 +1,14 @@
 {
   "name": "heli_rotor",
-  "kit": "1.2",
+  "kit": "1.3",
   "sliceWidth": 53,
   "sliceHeight": 53,
   "layers": 5,
   "frames": 1,
-  "lights": 16,
+  "lights": 32,
   "fps": 8,
   "stripWidth": 265,
-  "stripHeight": 848,
+  "stripHeight": 1696,
   "stripImage": "heli_rotor_strip.png",
   "emissiveImage": "heli_rotor_emissive.png",
   "shadowImage": "heli_rotor_shadow.png",
@@ -26,7 +26,15 @@
     "cellHeight": 31,
     "anchorX": 27,
     "anchorY": 17,
-    "order": "第 0 列车头朝屏幕上方（背对镜头），往右每列顺时针转 360/count 度"
+    "order": "第 0 列车头朝屏幕上方（背对镜头），往右每列顺时针转 360/count 度",
+    "shadow": {
+      "image": "heli_rotor_dirs16_shadow.png",
+      "cellWidth": 43,
+      "cellHeight": 25,
+      "anchorX": 20,
+      "anchorY": 13
+    },
+    "glowImage": "heli_rotor_dirs16_glow.png"
   },
   "stats": {
     "solidVoxels": 489,

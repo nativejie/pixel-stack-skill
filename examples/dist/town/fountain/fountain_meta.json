@@ -1,0 +1,45 @@
+{
+  "name": "fountain",
+  "kit": "1.3",
+  "sliceWidth": 56,
+  "sliceHeight": 56,
+  "layers": 30,
+  "frames": 4,
+  "lights": 8,
+  "fps": 8,
+  "stripWidth": 1680,
+  "stripHeight": 1792,
+  "stripImage": "fountain_strip.png",
+  "emissiveImage": null,
+  "shadowImage": "fountain_shadow.png",
+  "defaultScale": 5,
+  "defaultHover": 0,
+  "previewImage": "fountain_preview.png",
+  "directions": {
+    "image": "fountain_dirs16.png",
+    "count": 16,
+    "rows": 4,
+    "cellWidth": 58,
+    "cellHeight": 42,
+    "anchorX": 29,
+    "anchorY": 25,
+    "order": "第 0 列车头朝屏幕上方（背对镜头），往右每列顺时针转 360/count 度",
+    "shadow": {
+      "image": "fountain_dirs16_shadow.png",
+      "cellWidth": 57,
+      "cellHeight": 31,
+      "anchorX": 27,
+      "anchorY": 16
+    }
+  },
+  "stats": {
+    "solidVoxels": 19506,
+    "emissiveVoxels": 0
+  },
+  "qa": {
+    "ok": true,
+    "notes": [],
+    "parts": 1,
+    "brightness": 166
+  }
+}

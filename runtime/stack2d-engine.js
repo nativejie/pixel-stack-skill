@@ -1,4 +1,4 @@
-// pixel-stack-skill v1.1 运行时：纯 HTML5 Canvas 2D，不用 WebGL、不用任何 3D 库
+// pixel-stack-skill v1.3 运行时：纯 HTML5 Canvas 2D，不用 WebGL、不用任何 3D 库
 // 三种用法：drawSpriteStack 一层层叠（能平滑转、能倾斜、能拆开）；drawRiggedStack 带旋翼 / 炮塔这类零件；
 //          drawDirection 直接贴方向图（一次 drawImage，适合满屏几百个单位）
 
@@ -8,8 +8,8 @@ const TAU = Math.PI * 2, wrap = (n, m) => ((n % m) + m) % m;
 export async function loadSpriteStack(metaUrl) {
   const res = await fetch(metaUrl); if (!res.ok) throw new Error(`读不到 ${metaUrl}（${res.status}）`);
   const meta = await res.json(), base = metaUrl.slice(0, metaUrl.lastIndexOf("/") + 1), get = (f) => (f ? loadImage(base + f) : null);
-  const [stripImg, emissiveImg, shadowImg, dirsImg] = await Promise.all([get(meta.stripImage), get(meta.emissiveImage), get(meta.shadowImage), get(meta.directions?.image)]);
-  return { meta, stripImg, emissiveImg, shadowImg, dirsImg };
+  const [stripImg, emissiveImg, shadowImg, dirsImg, dirsShadowImg] = await Promise.all([get(meta.stripImage), get(meta.emissiveImage), get(meta.shadowImage), get(meta.directions?.image), get(meta.directions?.shadow?.image)]);
+  return { meta, stripImg, emissiveImg, shadowImg, dirsImg, dirsShadowImg };
 }
 
 // 每往上一层，在屏幕上挪多少像素
@@ -65,11 +65,17 @@ export function drawRiggedStack(ctx, root, parts = [], opts = {}) {
   }
 }
 
-/** 贴方向图（烘焙时加 --dirs 16）。scale 用整数，像素才不糊 */
-export function drawDirection(ctx, asset, { x = 0, y = 0, angle = 0, frame = 0, scale = 2 } = {}) {
+/**
+ * 贴方向图（烘焙时加 --dirs 16）。scale 用整数，像素才不糊
+ * hover 离地几像素，东西往上抬、影子往后挪。满屏很多个挨着时，先全部用 only: "shadow" 画一遍影子，再用 only: "body" 画东西，影子才不会压到别人身上
+ */
+export function drawDirection(ctx, asset, { x = 0, y = 0, angle = 0, frame = 0, scale = 2, hover = 0, only = "" } = {}) {
   const d = asset.meta.directions; if (!d) throw new Error(`${asset.meta.name} 没有方向图，烘焙时加 --dirs 16`);
   const i = wrap(Math.round((angle / TAU) * d.count), d.count), f = wrap(Math.floor(frame), d.rows), was = ctx.imageSmoothingEnabled; ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(asset.dirsImg, i * d.cellWidth, f * d.cellHeight, d.cellWidth, d.cellHeight, Math.round(x - d.anchorX * scale), Math.round(y - d.anchorY * scale), d.cellWidth * scale, d.cellHeight * scale); ctx.imageSmoothingEnabled = was;
+  const put = (img, c, px, py) => ctx.drawImage(img, i * c.cellWidth, f * c.cellHeight, c.cellWidth, c.cellHeight, Math.round(px - c.anchorX * scale), Math.round(py - c.anchorY * scale), c.cellWidth * scale, c.cellHeight * scale);
+  if (asset.dirsShadowImg && only !== "body") put(asset.dirsShadowImg, d.shadow, x + hover * 0.65, y - hover * 0.25);
+  if (only !== "shadow") put(asset.dirsImg, d, x, y - hover);
+  ctx.imageSmoothingEnabled = was;
 }
 
 /**

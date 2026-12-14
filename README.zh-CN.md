@@ -24,7 +24,21 @@
 
 ![小屋和九种花纹](docs/textures.png)
 
-另外还有切片条（`*_strip.png`）、发光层、地面影子和一份 `*_meta.json`。
+零件之间会落影子：屋檐压在墙上，甜筒压在车顶上。方向图还配一张对得上的地面影子，垫在下面，东西就站在地上了。
+
+另外还有切片条（`*_strip.png`）、发光层和一份 `*_meta.json`。
+
+## 示例页是一个小镇
+
+![白天、夜里和下雪的像素小镇](docs/town.png)
+
+能开车、开直升机，能换白天夜里、下雨下雪，整个镇子能转着看。撞上长椅它会散成一地，过几秒自己拼回去。点任何一栋房子、一辆车，都能一层层拉开。里面的东西全是这个 skill 切的，代码在 `examples/town/`。
+
+打开方法：在这个文件夹里跑下面这句，再打开 `http://localhost:8000/examples/viewer.html`。
+
+```bash
+python3 -m http.server 8000
+```
 
 ## 安装
 
@@ -54,10 +68,10 @@ node scripts/bake_stack.mjs 模型.glb --out out/模型 --size 48 --layers 48 --
 
 ## 放进游戏
 
-- **满屏很多个**：贴 16 方向图。之前在一台 Mac 的 Chrome 里测过 300 辆车同屏，约 2 毫秒一帧。
+- **满屏很多个**：贴 16 方向图。之前在一台 Mac 的 Chrome 里测过 300 辆车同屏，约 2 毫秒一帧（那次没画影子，带影子每辆多画一遍）。
 - **主角**：一层一层叠，能压弯、低头、散成一地纸片。网页用 `runtime/stack2d-engine.js`，Godot 4 用 `templates/GodotSpriteStack.gd`。
 
-例子在 `examples/`，起一个静态服务器打开 `examples/viewer.html` 就能看。配方怎么写见 [references/voxel-recipe-spec.md](references/voxel-recipe-spec.md)。
+全部配方在 `examples/` 和 `examples/town/`。配方怎么写见 [references/voxel-recipe-spec.md](references/voxel-recipe-spec.md)。
 
 ## 许可
 

@@ -1,0 +1,12 @@
+{
+  "name": "tree_cherry", "size": [34,34,44],
+  "palette": {"trunk":"#80583a","leaf":"#ec93b4","light":"#f9b6cc"},
+  "ops": [
+    {"type":"cylinderZ","cx":16.5,"cy":16.5,"z0":0,"z1":18,"r":2.4,"color":"trunk","texture":{"name":"wood","turn":true}},
+    {"type":"line","from":[16,16,12],"to":[23,14,19],"r":1.2,"color":"trunk"},
+    {"type":"ellipsoid","center":[16.5,16.5,25],"radius":[13,13,10],"color":"leaf","texture":"leaves"},
+    {"type":"ellipsoid","center":[22,13,22],"radius":[8.5,8.5,7],"color":"leaf","texture":"leaves"},
+    {"type":"ellipsoid","center":[12,20,23],"radius":[9,8,7],"color":"leaf","texture":"leaves"},
+    {"type":"ellipsoid","center":[15.5,17,33],"radius":[9,9,8],"color":"light","texture":"leaves"}
+  ]
+}

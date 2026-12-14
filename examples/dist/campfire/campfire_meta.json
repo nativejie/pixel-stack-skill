@@ -1,6 +1,6 @@
 {
   "name": "campfire",
-  "kit": "1.2",
+  "kit": "1.3",
   "sliceWidth": 40,
   "sliceHeight": 40,
   "layers": 32,
@@ -52,7 +52,15 @@
     "cellHeight": 37,
     "anchorX": 17,
     "anchorY": 28,
-    "order": "第 0 列车头朝屏幕上方（背对镜头），往右每列顺时针转 360/count 度"
+    "order": "第 0 列车头朝屏幕上方（背对镜头），往右每列顺时针转 360/count 度",
+    "shadow": {
+      "image": "campfire_dirs16_shadow.png",
+      "cellWidth": 33,
+      "cellHeight": 18,
+      "anchorX": 14,
+      "anchorY": 10
+    },
+    "glowImage": "campfire_dirs16_glow.png"
   },
   "stats": {
     "solidVoxels": 3520,

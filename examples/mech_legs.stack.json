@@ -1,0 +1,1438 @@
+{
+  "name": "mech_legs",
+  "size": [
+    45,
+    45,
+    22
+  ],
+  "defaultScale": 4.8,
+  "defaultHover": 0,
+  "fps": 10,
+  "palette": {
+    "darkMetal": "#46525f",
+    "armorDark": "#5c6b7b",
+    "armorMid": "#7d90a2",
+    "armorHi": "#a3b5c4",
+    "amber": "#e8922c",
+    "cyan": "#4cf0ff"
+  },
+  "ops": [],
+  "frames": [
+    [
+      {
+        "type": "box",
+        "from": [
+          9,
+          17.5,
+          5.5
+        ],
+        "to": [
+          15,
+          26.5,
+          8.5
+        ],
+        "color": "darkMetal",
+        "metallic": true
+      },
+      {
+        "type": "box",
+        "from": [
+          10,
+          16.5,
+          5.5
+        ],
+        "to": [
+          14,
+          18.5,
+          7.5
+        ],
+        "color": "amber",
+        "metallic": true
+      },
+      {
+        "type": "line",
+        "from": [
+          12,
+          23,
+          8.5
+        ],
+        "to": [
+          12,
+          24,
+          11
+        ],
+        "color": "armorMid",
+        "r": 2.3
+      },
+      {
+        "type": "line",
+        "from": [
+          12,
+          24,
+          11
+        ],
+        "to": [
+          14,
+          22,
+          16
+        ],
+        "color": "armorHi",
+        "r": 2.5
+      },
+      {
+        "type": "box",
+        "from": [
+          11,
+          20,
+          10
+        ],
+        "to": [
+          13,
+          21,
+          12
+        ],
+        "color": "cyan",
+        "emissive": true
+      },
+      {
+        "type": "box",
+        "from": [
+          29,
+          17.5,
+          1
+        ],
+        "to": [
+          35,
+          26.5,
+          4
+        ],
+        "color": "darkMetal",
+        "metallic": true
+      },
+      {
+        "type": "box",
+        "from": [
+          30,
+          16.5,
+          1
+        ],
+        "to": [
+          34,
+          18.5,
+          3
+        ],
+        "color": "amber",
+        "metallic": true
+      },
+      {
+        "type": "line",
+        "from": [
+          32,
+          23,
+          4
+        ],
+        "to": [
+          32,
+          24,
+          11
+        ],
+        "color": "armorMid",
+        "r": 2.3
+      },
+      {
+        "type": "line",
+        "from": [
+          32,
+          24,
+          11
+        ],
+        "to": [
+          30,
+          22,
+          16
+        ],
+        "color": "armorHi",
+        "r": 2.5
+      },
+      {
+        "type": "box",
+        "from": [
+          31,
+          20,
+          10
+        ],
+        "to": [
+          33,
+          21,
+          12
+        ],
+        "color": "cyan",
+        "emissive": true
+      },
+      {
+        "type": "box",
+        "from": [
+          13,
+          18,
+          15
+        ],
+        "to": [
+          31,
+          26,
+          18
+        ],
+        "color": "darkMetal",
+        "metallic": true
+      },
+      {
+        "type": "cylinderZ",
+        "cx": 22,
+        "cy": 22,
+        "z0": 17,
+        "z1": 20,
+        "r": 5.5,
+        "color": "armorDark",
+        "metallic": true
+      }
+    ],
+    [
+      {
+        "type": "box",
+        "from": [
+          9,
+          22.1,
+          4.181980515339465
+        ],
+        "to": [
+          15,
+          31.1,
+          7.181980515339465
+        ],
+        "color": "darkMetal",
+        "metallic": true
+      },
+      {
+        "type": "box",
+        "from": [
+          10,
+          21.1,
+          4.181980515339465
+        ],
+        "to": [
+          14,
+          23.1,
+          6.181980515339465
+        ],
+        "color": "amber",
+        "metallic": true
+      },
+      {
+        "type": "line",
+        "from": [
+          12,
+          27.6,
+          7.181980515339465
+        ],
+        "to": [
+          12,
+          25.4,
+          12.131370849898476
+        ],
+        "color": "armorMid",
+        "r": 2.3
+      },
+      {
+        "type": "line",
+        "from": [
+          12,
+          25.4,
+          12.131370849898476
+        ],
+        "to": [
+          14,
+          22,
+          17.131370849898477
+        ],
+        "color": "armorHi",
+        "r": 2.5
+      },
+      {
+        "type": "box",
+        "from": [
+          11,
+          21.4,
+          11.131370849898476
+        ],
+        "to": [
+          13,
+          22.4,
+          13.131370849898476
+        ],
+        "color": "cyan",
+        "emissive": true
+      },
+      {
+        "type": "box",
+        "from": [
+          29,
+          12.899999999999999,
+          1
+        ],
+        "to": [
+          35,
+          21.9,
+          4
+        ],
+        "color": "darkMetal",
+        "metallic": true
+      },
+      {
+        "type": "box",
+        "from": [
+          30,
+          11.899999999999999,
+          1
+        ],
+        "to": [
+          34,
+          13.899999999999999,
+          3
+        ],
+        "color": "amber",
+        "metallic": true
+      },
+      {
+        "type": "line",
+        "from": [
+          32,
+          18.4,
+          4
+        ],
+        "to": [
+          32,
+          22.6,
+          12.131370849898476
+        ],
+        "color": "armorMid",
+        "r": 2.3
+      },
+      {
+        "type": "line",
+        "from": [
+          32,
+          22.6,
+          12.131370849898476
+        ],
+        "to": [
+          30,
+          22,
+          17.131370849898477
+        ],
+        "color": "armorHi",
+        "r": 2.5
+      },
+      {
+        "type": "box",
+        "from": [
+          31,
+          18.6,
+          11.131370849898476
+        ],
+        "to": [
+          33,
+          19.6,
+          13.131370849898476
+        ],
+        "color": "cyan",
+        "emissive": true
+      },
+      {
+        "type": "box",
+        "from": [
+          13,
+          18,
+          16.131370849898477
+        ],
+        "to": [
+          31,
+          26,
+          19.131370849898477
+        ],
+        "color": "darkMetal",
+        "metallic": true
+      },
+      {
+        "type": "cylinderZ",
+        "cx": 22,
+        "cy": 22,
+        "z0": 18.131370849898477,
+        "z1": 21.131370849898477,
+        "r": 5.5,
+        "color": "armorDark",
+        "metallic": true
+      }
+    ],
+    [
+      {
+        "type": "box",
+        "from": [
+          9,
+          24,
+          1.0000000000000002
+        ],
+        "to": [
+          15,
+          33,
+          4
+        ],
+        "color": "darkMetal",
+        "metallic": true
+      },
+      {
+        "type": "box",
+        "from": [
+          10,
+          23,
+          1.0000000000000002
+        ],
+        "to": [
+          14,
+          25,
+          3.0000000000000004
+        ],
+        "color": "amber",
+        "metallic": true
+      },
+      {
+        "type": "line",
+        "from": [
+          12,
+          29.5,
+          4
+        ],
+        "to": [
+          12,
+          26,
+          12.6
+        ],
+        "color": "armorMid",
+        "r": 2.3
+      },
+      {
+        "type": "line",
+        "from": [
+          12,
+          26,
+          12.6
+        ],
+        "to": [
+          14,
+          22,
+          17.6
+        ],
+        "color": "armorHi",
+        "r": 2.5
+      },
+      {
+        "type": "box",
+        "from": [
+          11,
+          22,
+          11.6
+        ],
+        "to": [
+          13,
+          23,
+          13.6
+        ],
+        "color": "cyan",
+        "emissive": true
+      },
+      {
+        "type": "box",
+        "from": [
+          29,
+          11,
+          1
+        ],
+        "to": [
+          35,
+          20,
+          4
+        ],
+        "color": "darkMetal",
+        "metallic": true
+      },
+      {
+        "type": "box",
+        "from": [
+          30,
+          10,
+          1
+        ],
+        "to": [
+          34,
+          12,
+          3
+        ],
+        "color": "amber",
+        "metallic": true
+      },
+      {
+        "type": "line",
+        "from": [
+          32,
+          16.5,
+          4
+        ],
+        "to": [
+          32,
+          22,
+          12.6
+        ],
+        "color": "armorMid",
+        "r": 2.3
+      },
+      {
+        "type": "line",
+        "from": [
+          32,
+          22,
+          12.6
+        ],
+        "to": [
+          30,
+          22,
+          17.6
+        ],
+        "color": "armorHi",
+        "r": 2.5
+      },
+      {
+        "type": "box",
+        "from": [
+          31,
+          18,
+          11.6
+        ],
+        "to": [
+          33,
+          19,
+          13.6
+        ],
+        "color": "cyan",
+        "emissive": true
+      },
+      {
+        "type": "box",
+        "from": [
+          13,
+          18,
+          16.6
+        ],
+        "to": [
+          31,
+          26,
+          19.6
+        ],
+        "color": "darkMetal",
+        "metallic": true
+      },
+      {
+        "type": "cylinderZ",
+        "cx": 22,
+        "cy": 22,
+        "z0": 18.6,
+        "z1": 21.6,
+        "r": 5.5,
+        "color": "armorDark",
+        "metallic": true
+      }
+    ],
+    [
+      {
+        "type": "box",
+        "from": [
+          9,
+          22.1,
+          1
+        ],
+        "to": [
+          15,
+          31.1,
+          4
+        ],
+        "color": "darkMetal",
+        "metallic": true
+      },
+      {
+        "type": "box",
+        "from": [
+          10,
+          21.1,
+          1
+        ],
+        "to": [
+          14,
+          23.1,
+          3
+        ],
+        "color": "amber",
+        "metallic": true
+      },
+      {
+        "type": "line",
+        "from": [
+          12,
+          27.6,
+          4
+        ],
+        "to": [
+          12,
+          25.4,
+          12.131370849898476
+        ],
+        "color": "armorMid",
+        "r": 2.3
+      },
+      {
+        "type": "line",
+        "from": [
+          12,
+          25.4,
+          12.131370849898476
+        ],
+        "to": [
+          14,
+          22,
+          17.131370849898477
+        ],
+        "color": "armorHi",
+        "r": 2.5
+      },
+      {
+        "type": "box",
+        "from": [
+          11,
+          21.4,
+          11.131370849898476
+        ],
+        "to": [
+          13,
+          22.4,
+          13.131370849898476
+        ],
+        "color": "cyan",
+        "emissive": true
+      },
+      {
+        "type": "box",
+        "from": [
+          29,
+          12.899999999999999,
+          4.181980515339464
+        ],
+        "to": [
+          35,
+          21.9,
+          7.181980515339464
+        ],
+        "color": "darkMetal",
+        "metallic": true
+      },
+      {
+        "type": "box",
+        "from": [
+          30,
+          11.899999999999999,
+          4.181980515339464
+        ],
+        "to": [
+          34,
+          13.899999999999999,
+          6.181980515339464
+        ],
+        "color": "amber",
+        "metallic": true
+      },
+      {
+        "type": "line",
+        "from": [
+          32,
+          18.4,
+          7.181980515339464
+        ],
+        "to": [
+          32,
+          22.6,
+          12.131370849898476
+        ],
+        "color": "armorMid",
+        "r": 2.3
+      },
+      {
+        "type": "line",
+        "from": [
+          32,
+          22.6,
+          12.131370849898476
+        ],
+        "to": [
+          30,
+          22,
+          17.131370849898477
+        ],
+        "color": "armorHi",
+        "r": 2.5
+      },
+      {
+        "type": "box",
+        "from": [
+          31,
+          18.6,
+          11.131370849898476
+        ],
+        "to": [
+          33,
+          19.6,
+          13.131370849898476
+        ],
+        "color": "cyan",
+        "emissive": true
+      },
+      {
+        "type": "box",
+        "from": [
+          13,
+          18,
+          16.131370849898477
+        ],
+        "to": [
+          31,
+          26,
+          19.131370849898477
+        ],
+        "color": "darkMetal",
+        "metallic": true
+      },
+      {
+        "type": "cylinderZ",
+        "cx": 22,
+        "cy": 22,
+        "z0": 18.131370849898477,
+        "z1": 21.131370849898477,
+        "r": 5.5,
+        "color": "armorDark",
+        "metallic": true
+      }
+    ],
+    [
+      {
+        "type": "box",
+        "from": [
+          9,
+          17.5,
+          1
+        ],
+        "to": [
+          15,
+          26.5,
+          4
+        ],
+        "color": "darkMetal",
+        "metallic": true
+      },
+      {
+        "type": "box",
+        "from": [
+          10,
+          16.5,
+          1
+        ],
+        "to": [
+          14,
+          18.5,
+          3
+        ],
+        "color": "amber",
+        "metallic": true
+      },
+      {
+        "type": "line",
+        "from": [
+          12,
+          23,
+          4
+        ],
+        "to": [
+          12,
+          24,
+          11
+        ],
+        "color": "armorMid",
+        "r": 2.3
+      },
+      {
+        "type": "line",
+        "from": [
+          12,
+          24,
+          11
+        ],
+        "to": [
+          14,
+          22,
+          16
+        ],
+        "color": "armorHi",
+        "r": 2.5
+      },
+      {
+        "type": "box",
+        "from": [
+          11,
+          20,
+          10
+        ],
+        "to": [
+          13,
+          21,
+          12
+        ],
+        "color": "cyan",
+        "emissive": true
+      },
+      {
+        "type": "box",
+        "from": [
+          29,
+          17.5,
+          5.5
+        ],
+        "to": [
+          35,
+          26.5,
+          8.5
+        ],
+        "color": "darkMetal",
+        "metallic": true
+      },
+      {
+        "type": "box",
+        "from": [
+          30,
+          16.5,
+          5.5
+        ],
+        "to": [
+          34,
+          18.5,
+          7.5
+        ],
+        "color": "amber",
+        "metallic": true
+      },
+      {
+        "type": "line",
+        "from": [
+          32,
+          23,
+          8.5
+        ],
+        "to": [
+          32,
+          24,
+          11
+        ],
+        "color": "armorMid",
+        "r": 2.3
+      },
+      {
+        "type": "line",
+        "from": [
+          32,
+          24,
+          11
+        ],
+        "to": [
+          30,
+          22,
+          16
+        ],
+        "color": "armorHi",
+        "r": 2.5
+      },
+      {
+        "type": "box",
+        "from": [
+          31,
+          20,
+          10
+        ],
+        "to": [
+          33,
+          21,
+          12
+        ],
+        "color": "cyan",
+        "emissive": true
+      },
+      {
+        "type": "box",
+        "from": [
+          13,
+          18,
+          15
+        ],
+        "to": [
+          31,
+          26,
+          18
+        ],
+        "color": "darkMetal",
+        "metallic": true
+      },
+      {
+        "type": "cylinderZ",
+        "cx": 22,
+        "cy": 22,
+        "z0": 17,
+        "z1": 20,
+        "r": 5.5,
+        "color": "armorDark",
+        "metallic": true
+      }
+    ],
+    [
+      {
+        "type": "box",
+        "from": [
+          9,
+          12.899999999999999,
+          1
+        ],
+        "to": [
+          15,
+          21.9,
+          4
+        ],
+        "color": "darkMetal",
+        "metallic": true
+      },
+      {
+        "type": "box",
+        "from": [
+          10,
+          11.899999999999999,
+          1
+        ],
+        "to": [
+          14,
+          13.899999999999999,
+          3
+        ],
+        "color": "amber",
+        "metallic": true
+      },
+      {
+        "type": "line",
+        "from": [
+          12,
+          18.4,
+          4
+        ],
+        "to": [
+          12,
+          22.6,
+          12.131370849898476
+        ],
+        "color": "armorMid",
+        "r": 2.3
+      },
+      {
+        "type": "line",
+        "from": [
+          12,
+          22.6,
+          12.131370849898476
+        ],
+        "to": [
+          14,
+          22,
+          17.131370849898477
+        ],
+        "color": "armorHi",
+        "r": 2.5
+      },
+      {
+        "type": "box",
+        "from": [
+          11,
+          18.6,
+          11.131370849898476
+        ],
+        "to": [
+          13,
+          19.6,
+          13.131370849898476
+        ],
+        "color": "cyan",
+        "emissive": true
+      },
+      {
+        "type": "box",
+        "from": [
+          29,
+          22.1,
+          4.181980515339465
+        ],
+        "to": [
+          35,
+          31.1,
+          7.181980515339465
+        ],
+        "color": "darkMetal",
+        "metallic": true
+      },
+      {
+        "type": "box",
+        "from": [
+          30,
+          21.1,
+          4.181980515339465
+        ],
+        "to": [
+          34,
+          23.1,
+          6.181980515339465
+        ],
+        "color": "amber",
+        "metallic": true
+      },
+      {
+        "type": "line",
+        "from": [
+          32,
+          27.6,
+          7.181980515339465
+        ],
+        "to": [
+          32,
+          25.4,
+          12.131370849898476
+        ],
+        "color": "armorMid",
+        "r": 2.3
+      },
+      {
+        "type": "line",
+        "from": [
+          32,
+          25.4,
+          12.131370849898476
+        ],
+        "to": [
+          30,
+          22,
+          17.131370849898477
+        ],
+        "color": "armorHi",
+        "r": 2.5
+      },
+      {
+        "type": "box",
+        "from": [
+          31,
+          21.4,
+          11.131370849898476
+        ],
+        "to": [
+          33,
+          22.4,
+          13.131370849898476
+        ],
+        "color": "cyan",
+        "emissive": true
+      },
+      {
+        "type": "box",
+        "from": [
+          13,
+          18,
+          16.131370849898477
+        ],
+        "to": [
+          31,
+          26,
+          19.131370849898477
+        ],
+        "color": "darkMetal",
+        "metallic": true
+      },
+      {
+        "type": "cylinderZ",
+        "cx": 22,
+        "cy": 22,
+        "z0": 18.131370849898477,
+        "z1": 21.131370849898477,
+        "r": 5.5,
+        "color": "armorDark",
+        "metallic": true
+      }
+    ],
+    [
+      {
+        "type": "box",
+        "from": [
+          9,
+          11,
+          1
+        ],
+        "to": [
+          15,
+          20,
+          4
+        ],
+        "color": "darkMetal",
+        "metallic": true
+      },
+      {
+        "type": "box",
+        "from": [
+          10,
+          10,
+          1
+        ],
+        "to": [
+          14,
+          12,
+          3
+        ],
+        "color": "amber",
+        "metallic": true
+      },
+      {
+        "type": "line",
+        "from": [
+          12,
+          16.5,
+          4
+        ],
+        "to": [
+          12,
+          22,
+          12.6
+        ],
+        "color": "armorMid",
+        "r": 2.3
+      },
+      {
+        "type": "line",
+        "from": [
+          12,
+          22,
+          12.6
+        ],
+        "to": [
+          14,
+          22,
+          17.6
+        ],
+        "color": "armorHi",
+        "r": 2.5
+      },
+      {
+        "type": "box",
+        "from": [
+          11,
+          18,
+          11.6
+        ],
+        "to": [
+          13,
+          19,
+          13.6
+        ],
+        "color": "cyan",
+        "emissive": true
+      },
+      {
+        "type": "box",
+        "from": [
+          29,
+          24,
+          1.0000000000000009
+        ],
+        "to": [
+          35,
+          33,
+          4.000000000000001
+        ],
+        "color": "darkMetal",
+        "metallic": true
+      },
+      {
+        "type": "box",
+        "from": [
+          30,
+          23,
+          1.0000000000000009
+        ],
+        "to": [
+          34,
+          25,
+          3.000000000000001
+        ],
+        "color": "amber",
+        "metallic": true
+      },
+      {
+        "type": "line",
+        "from": [
+          32,
+          29.5,
+          4.000000000000001
+        ],
+        "to": [
+          32,
+          26,
+          12.6
+        ],
+        "color": "armorMid",
+        "r": 2.3
+      },
+      {
+        "type": "line",
+        "from": [
+          32,
+          26,
+          12.6
+        ],
+        "to": [
+          30,
+          22,
+          17.6
+        ],
+        "color": "armorHi",
+        "r": 2.5
+      },
+      {
+        "type": "box",
+        "from": [
+          31,
+          22,
+          11.6
+        ],
+        "to": [
+          33,
+          23,
+          13.6
+        ],
+        "color": "cyan",
+        "emissive": true
+      },
+      {
+        "type": "box",
+        "from": [
+          13,
+          18,
+          16.6
+        ],
+        "to": [
+          31,
+          26,
+          19.6
+        ],
+        "color": "darkMetal",
+        "metallic": true
+      },
+      {
+        "type": "cylinderZ",
+        "cx": 22,
+        "cy": 22,
+        "z0": 18.6,
+        "z1": 21.6,
+        "r": 5.5,
+        "color": "armorDark",
+        "metallic": true
+      }
+    ],
+    [
+      {
+        "type": "box",
+        "from": [
+          9,
+          12.899999999999999,
+          4.181980515339463
+        ],
+        "to": [
+          15,
+          21.9,
+          7.181980515339463
+        ],
+        "color": "darkMetal",
+        "metallic": true
+      },
+      {
+        "type": "box",
+        "from": [
+          10,
+          11.899999999999999,
+          4.181980515339463
+        ],
+        "to": [
+          14,
+          13.899999999999999,
+          6.181980515339463
+        ],
+        "color": "amber",
+        "metallic": true
+      },
+      {
+        "type": "line",
+        "from": [
+          12,
+          18.4,
+          7.181980515339463
+        ],
+        "to": [
+          12,
+          22.6,
+          12.131370849898476
+        ],
+        "color": "armorMid",
+        "r": 2.3
+      },
+      {
+        "type": "line",
+        "from": [
+          12,
+          22.6,
+          12.131370849898476
+        ],
+        "to": [
+          14,
+          22,
+          17.131370849898477
+        ],
+        "color": "armorHi",
+        "r": 2.5
+      },
+      {
+        "type": "box",
+        "from": [
+          11,
+          18.6,
+          11.131370849898476
+        ],
+        "to": [
+          13,
+          19.6,
+          13.131370849898476
+        ],
+        "color": "cyan",
+        "emissive": true
+      },
+      {
+        "type": "box",
+        "from": [
+          29,
+          22.1,
+          1
+        ],
+        "to": [
+          35,
+          31.1,
+          4
+        ],
+        "color": "darkMetal",
+        "metallic": true
+      },
+      {
+        "type": "box",
+        "from": [
+          30,
+          21.1,
+          1
+        ],
+        "to": [
+          34,
+          23.1,
+          3
+        ],
+        "color": "amber",
+        "metallic": true
+      },
+      {
+        "type": "line",
+        "from": [
+          32,
+          27.6,
+          4
+        ],
+        "to": [
+          32,
+          25.4,
+          12.131370849898476
+        ],
+        "color": "armorMid",
+        "r": 2.3
+      },
+      {
+        "type": "line",
+        "from": [
+          32,
+          25.4,
+          12.131370849898476
+        ],
+        "to": [
+          30,
+          22,
+          17.131370849898477
+        ],
+        "color": "armorHi",
+        "r": 2.5
+      },
+      {
+        "type": "box",
+        "from": [
+          31,
+          21.4,
+          11.131370849898476
+        ],
+        "to": [
+          33,
+          22.4,
+          13.131370849898476
+        ],
+        "color": "cyan",
+        "emissive": true
+      },
+      {
+        "type": "box",
+        "from": [
+          13,
+          18,
+          16.131370849898477
+        ],
+        "to": [
+          31,
+          26,
+          19.131370849898477
+        ],
+        "color": "darkMetal",
+        "metallic": true
+      },
+      {
+        "type": "cylinderZ",
+        "cx": 22,
+        "cy": 22,
+        "z0": 18.131370849898477,
+        "z1": 21.131370849898477,
+        "r": 5.5,
+        "color": "armorDark",
+        "metallic": true
+      }
+    ]
+  ]
+}

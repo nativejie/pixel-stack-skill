@@ -1,0 +1,49 @@
+{
+  "name": "crystal_tower",
+  "kit": "1.1",
+  "sliceWidth": 31,
+  "sliceHeight": 31,
+  "layers": 48,
+  "frames": 1,
+  "lights": 16,
+  "fps": 8,
+  "stripWidth": 1488,
+  "stripHeight": 496,
+  "stripImage": "crystal_tower_strip.png",
+  "emissiveImage": "crystal_tower_emissive.png",
+  "shadowImage": "crystal_tower_shadow.png",
+  "defaultScale": 5,
+  "defaultHover": 0,
+  "glowLayers": [
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "previewImage": "crystal_tower_preview.png",
+  "directions": {
+    "image": "crystal_tower_dirs16.png",
+    "count": 16,
+    "rows": 1,
+    "cellWidth": 42,
+    "cellHeight": 54,
+    "anchorX": 21,
+    "anchorY": 41,
+    "order": "第 0 列车头朝屏幕上方（背对镜头），往右每列顺时针转 360/count 度"
+  },
+  "stats": {
+    "solidVoxels": 12781,
+    "emissiveVoxels": 120
+  },
+  "qa": {
+    "ok": true,
+    "notes": [],
+    "parts": 2,
+    "brightness": 112
+  }
+}

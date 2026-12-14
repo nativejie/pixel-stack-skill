@@ -1,0 +1,58 @@
+{
+  "name": "chest_open",
+  "kit": "1.1",
+  "sliceWidth": 42,
+  "sliceHeight": 46,
+  "layers": 36,
+  "frames": 8,
+  "lights": 8,
+  "fps": 8,
+  "stripWidth": 1512,
+  "stripHeight": 2944,
+  "stripImage": "chest_open_strip.png",
+  "emissiveImage": "chest_open_emissive.png",
+  "shadowImage": "chest_open_shadow.png",
+  "defaultScale": 5,
+  "defaultHover": 0,
+  "glowLayers": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+  ],
+  "previewImage": "chest_open_preview.png",
+  "directions": {
+    "image": "chest_open_dirs16.png",
+    "count": 16,
+    "rows": 8,
+    "cellWidth": 42,
+    "cellHeight": 48,
+    "anchorX": 21,
+    "anchorY": 37,
+    "order": "第 0 列车头朝屏幕上方（背对镜头），往右每列顺时针转 360/count 度"
+  },
+  "stats": {
+    "solidVoxels": 10008,
+    "emissiveVoxels": 1276
+  },
+  "qa": {
+    "ok": true,
+    "notes": [],
+    "parts": 1,
+    "brightness": 121
+  }
+}

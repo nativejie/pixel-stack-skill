@@ -1,0 +1,47 @@
+{
+  "name": "steam_train",
+  "kit": "1.1",
+  "sliceWidth": 32,
+  "sliceHeight": 50,
+  "layers": 32,
+  "frames": 1,
+  "lights": 16,
+  "fps": 8,
+  "stripWidth": 1024,
+  "stripHeight": 800,
+  "stripImage": "steam_train_strip.png",
+  "emissiveImage": "steam_train_emissive.png",
+  "shadowImage": "steam_train_shadow.png",
+  "defaultScale": 4.6,
+  "defaultHover": 0,
+  "glowLayers": [
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "previewImage": "steam_train_preview.png",
+  "directions": {
+    "image": "steam_train_dirs16.png",
+    "count": 16,
+    "rows": 1,
+    "cellWidth": 52,
+    "cellHeight": 50,
+    "anchorX": 26,
+    "anchorY": 35,
+    "order": "第 0 列车头朝屏幕上方（背对镜头），往右每列顺时针转 360/count 度"
+  },
+  "stats": {
+    "solidVoxels": 12878,
+    "emissiveVoxels": 1350
+  },
+  "qa": {
+    "ok": true,
+    "notes": [],
+    "parts": 1,
+    "brightness": 104
+  }
+}

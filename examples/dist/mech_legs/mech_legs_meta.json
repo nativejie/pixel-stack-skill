@@ -1,0 +1,45 @@
+{
+  "name": "mech_legs",
+  "kit": "1.1",
+  "sliceWidth": 45,
+  "sliceHeight": 45,
+  "layers": 22,
+  "frames": 8,
+  "lights": 8,
+  "fps": 10,
+  "stripWidth": 990,
+  "stripHeight": 2880,
+  "stripImage": "mech_legs_strip.png",
+  "emissiveImage": "mech_legs_emissive.png",
+  "shadowImage": "mech_legs_shadow.png",
+  "defaultScale": 4.8,
+  "defaultHover": 0,
+  "glowLayers": [
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "previewImage": "mech_legs_preview.png",
+  "directions": {
+    "image": "mech_legs_dirs16.png",
+    "count": 16,
+    "rows": 8,
+    "cellWidth": 38,
+    "cellHeight": 34,
+    "anchorX": 19,
+    "anchorY": 23,
+    "order": "第 0 列车头朝屏幕上方（背对镜头），往右每列顺时针转 360/count 度"
+  },
+  "stats": {
+    "solidVoxels": 2068,
+    "emissiveVoxels": 36
+  },
+  "qa": {
+    "ok": true,
+    "notes": [],
+    "parts": 1,
+    "brightness": 102
+  }
+}

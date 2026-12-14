@@ -1,0 +1,49 @@
+{
+  "name": "pirate_ship",
+  "kit": "1.1",
+  "sliceWidth": 48,
+  "sliceHeight": 60,
+  "layers": 48,
+  "frames": 1,
+  "lights": 16,
+  "fps": 8,
+  "stripWidth": 2304,
+  "stripHeight": 960,
+  "stripImage": "pirate_ship_strip.png",
+  "emissiveImage": "pirate_ship_emissive.png",
+  "shadowImage": "pirate_ship_shadow.png",
+  "defaultScale": 4.5,
+  "defaultHover": 0,
+  "glowLayers": [
+    14,
+    15,
+    16,
+    17,
+    18,
+    21,
+    22,
+    23,
+    24
+  ],
+  "previewImage": "pirate_ship_preview.png",
+  "directions": {
+    "image": "pirate_ship_dirs16.png",
+    "count": 16,
+    "rows": 1,
+    "cellWidth": 62,
+    "cellHeight": 54,
+    "anchorX": 31,
+    "anchorY": 44,
+    "order": "第 0 列车头朝屏幕上方（背对镜头），往右每列顺时针转 360/count 度"
+  },
+  "stats": {
+    "solidVoxels": 15379,
+    "emissiveVoxels": 202
+  },
+  "qa": {
+    "ok": true,
+    "notes": [],
+    "parts": 1,
+    "brightness": 130
+  }
+}

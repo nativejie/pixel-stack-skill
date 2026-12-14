@@ -1,0 +1,210 @@
+{
+  "name": "potion",
+  "size": [
+    36,
+    36,
+    38
+  ],
+  "defaultScale": 5.2,
+  "defaultHover": 10,
+  "palette": {
+    "glassDark": "#6a9fb5",
+    "glassHi": "#c2f0ff",
+    "liquidDark": "#b81432",
+    "liquidGlow": "#ff2e55",
+    "liquidTop": "#ff85a1",
+    "gold": "#e6b445",
+    "cork": "#b07d4f",
+    "corkDark": "#825834",
+    "tag": "#f0e4cc"
+  },
+  "ops": [
+    {
+      "type": "cylinderZ",
+      "cx": 17.5,
+      "cy": 17.5,
+      "z0": 1,
+      "z1": 3,
+      "r": 8.6,
+      "color": "glassDark",
+      "metallic": true
+    },
+    {
+      "type": "ellipsoid",
+      "center": [
+        17.5,
+        17.5,
+        14.5
+      ],
+      "radius": [
+        11.2,
+        11.2,
+        9.5
+      ],
+      "color": "glassDark",
+      "metallic": true
+    },
+    {
+      "type": "ellipsoid",
+      "center": [
+        17.5,
+        17.5,
+        15.2
+      ],
+      "radius": [
+        10.8,
+        10.8,
+        8.6
+      ],
+      "color": "glassHi",
+      "metallic": true
+    },
+    {
+      "type": "ellipsoid",
+      "center": [
+        17.5,
+        17.5,
+        12.2
+      ],
+      "radius": [
+        11.3,
+        11.3,
+        8.8
+      ],
+      "color": "liquidGlow",
+      "emissive": true
+    },
+    {
+      "type": "clearBox",
+      "from": [
+        0,
+        0,
+        17
+      ],
+      "to": [
+        35,
+        35,
+        22
+      ]
+    },
+    {
+      "type": "ellipsoid",
+      "center": [
+        17.5,
+        17.5,
+        16.5
+      ],
+      "radius": [
+        9.8,
+        9.8,
+        6.2
+      ],
+      "color": "glassHi",
+      "metallic": true
+    },
+    {
+      "type": "cylinderZ",
+      "cx": 17.5,
+      "cy": 17.5,
+      "z0": 16,
+      "z1": 17,
+      "r": 10.6,
+      "color": "liquidTop",
+      "emissive": true
+    },
+    {
+      "type": "box",
+      "from": [
+        7,
+        15,
+        9
+      ],
+      "to": [
+        8,
+        18,
+        16
+      ],
+      "color": "glassHi",
+      "metallic": true,
+      "mirrorX": true
+    },
+    {
+      "type": "box",
+      "from": [
+        15,
+        7,
+        9
+      ],
+      "to": [
+        18,
+        8,
+        16
+      ],
+      "color": "glassHi",
+      "metallic": true
+    },
+    {
+      "type": "cylinderZ",
+      "cx": 17.5,
+      "cy": 17.5,
+      "z0": 21,
+      "z1": 23,
+      "r": 6.4,
+      "color": "gold",
+      "metallic": true
+    },
+    {
+      "type": "cylinderZ",
+      "cx": 17.5,
+      "cy": 17.5,
+      "z0": 23,
+      "z1": 29,
+      "r": 4.4,
+      "color": "glassHi",
+      "metallic": true
+    },
+    {
+      "type": "cylinderZ",
+      "cx": 17.5,
+      "cy": 17.5,
+      "z0": 28,
+      "z1": 30,
+      "r": 5.8,
+      "color": "gold",
+      "metallic": true
+    },
+    {
+      "type": "cone",
+      "cx": 17.5,
+      "cy": 17.5,
+      "z0": 30,
+      "z1": 36,
+      "r0": 3.4,
+      "r1": 4.3,
+      "color": "cork"
+    },
+    {
+      "type": "cylinderZ",
+      "cx": 17.5,
+      "cy": 17.5,
+      "z0": 35,
+      "z1": 36,
+      "r": 4.2,
+      "color": "corkDark"
+    },
+    {
+      "type": "box",
+      "from": [
+        21,
+        10,
+        15
+      ],
+      "to": [
+        25,
+        12,
+        20
+      ],
+      "color": "tag"
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "name": "steam_train",
+  "size": [
+    32,
+    50,
+    32
+  ],
+  "defaultScale": 4.6,
+  "defaultHover": 0,
+  "palette": {
+    "wheel": "#b83227",
+    "iron": "#232830",
+    "boiler": "#2a4d3e",
+    "boilerHi": "#3c6e58",
+    "brass": "#e6b445",
+    "cabRed": "#c73c2c",
+    "roof": "#333a45",
+    "headlight": "#fff2a8",
+    "winGlow": "#ffca5c"
+  },
+  "ops": [
+    {
+      "type": "box",
+      "from": [
+        8,
+        7,
+        3
+      ],
+      "to": [
+        23,
+        44,
+        7
+      ],
+      "color": "iron",
+      "metallic": true
+    },
+    {
+      "type": "cylinderX",
+      "x0": 6,
+      "x1": 9,
+      "cy": 14,
+      "cz": 4,
+      "r": 3.2,
+      "color": "wheel",
+      "mirrorX": true
+    },
+    {
+      "type": "cylinderX",
+      "x0": 6,
+      "x1": 9,
+      "cy": 25,
+      "cz": 4,
+      "r": 3.2,
+      "color": "wheel",
+      "mirrorX": true
+    },
+    {
+      "type": "cylinderX",
+      "x0": 6,
+      "x1": 9,
+      "cy": 37,
+      "cz": 4,
+      "r": 3.8,
+      "color": "wheel",
+      "mirrorX": true
+    },
+    {
+      "type": "taperBox",
+      "cx": 15.5,
+      "cy": 5,
+      "z0": 1,
+      "z1": 6,
+      "rx0": 7,
+      "ry0": 3.5,
+      "rx1": 5,
+      "ry1": 1.5,
+      "color": "cabRed"
+    },
+    {
+      "type": "cylinderY",
+      "cx": 15.5,
+      "y0": 8,
+      "y1": 31,
+      "cz": 13.5,
+      "r": 6.2,
+      "color": "boiler",
+      "metallic": true
+    },
+    {
+      "type": "cylinderY",
+      "cx": 15.5,
+      "y0": 12,
+      "y1": 13,
+      "cz": 13.5,
+      "r": 6.5,
+      "color": "brass",
+      "metallic": true
+    },
+    {
+      "type": "cylinderY",
+      "cx": 15.5,
+      "y0": 21,
+      "y1": 22,
+      "cz": 13.5,
+      "r": 6.5,
+      "color": "brass",
+      "metallic": true
+    },
+    {
+      "type": "cylinderY",
+      "cx": 15.5,
+      "y0": 7,
+      "y1": 9,
+      "cz": 13.5,
+      "r": 5.5,
+      "color": "iron",
+      "metallic": true
+    },
+    {
+      "type": "cylinderY",
+      "cx": 15.5,
+      "y0": 6,
+      "y1": 8,
+      "cz": 18,
+      "r": 2.1,
+      "color": "headlight",
+      "emissive": true
+    },
+    {
+      "type": "cone",
+      "cx": 15.5,
+      "cy": 12,
+      "z0": 19,
+      "z1": 30,
+      "r0": 2.1,
+      "r1": 3.4,
+      "color": "iron",
+      "metallic": true
+    },
+    {
+      "type": "cylinderZ",
+      "cx": 15.5,
+      "cy": 12,
+      "z0": 29,
+      "z1": 30,
+      "r": 3.5,
+      "color": "brass",
+      "metallic": true
+    },
+    {
+      "type": "ellipsoid",
+      "center": [
+        15.5,
+        22,
+        20.5
+      ],
+      "radius": [
+        3.2,
+        3.2,
+        3
+      ],
+      "color": "brass",
+      "metallic": true
+    },
+    {
+      "type": "box",
+      "from": [
+        7,
+        30,
+        8
+      ],
+      "to": [
+        24,
+        44,
+        24
+      ],
+      "color": "cabRed"
+    },
+    {
+      "type": "box",
+      "from": [
+        7,
+        33,
+        15
+      ],
+      "to": [
+        24,
+        41,
+        21
+      ],
+      "color": "winGlow",
+      "emissive": true
+    },
+    {
+      "type": "box",
+      "from": [
+        10,
+        30,
+        15
+      ],
+      "to": [
+        21,
+        31,
+        21
+      ],
+      "color": "winGlow",
+      "emissive": true
+    },
+    {
+      "type": "box",
+      "from": [
+        6,
+        29,
+        24
+      ],
+      "to": [
+        25,
+        45,
+        26
+      ],
+      "color": "roof"
+    },
+    {
+      "type": "box",
+      "from": [
+        8,
+        30,
+        26
+      ],
+      "to": [
+        23,
+        44,
+        27
+      ],
+      "color": "brass",
+      "metallic": true
+    }
+  ]
+}

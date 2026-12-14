@@ -1,0 +1,54 @@
+{
+  "name": "potion",
+  "kit": "1.1",
+  "sliceWidth": 36,
+  "sliceHeight": 36,
+  "layers": 38,
+  "frames": 1,
+  "lights": 16,
+  "fps": 8,
+  "stripWidth": 1368,
+  "stripHeight": 576,
+  "stripImage": "potion_strip.png",
+  "emissiveImage": "potion_emissive.png",
+  "shadowImage": "potion_shadow.png",
+  "defaultScale": 5.2,
+  "defaultHover": 10,
+  "glowLayers": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "previewImage": "potion_preview.png",
+  "directions": {
+    "image": "potion_dirs16.png",
+    "count": 16,
+    "rows": 1,
+    "cellWidth": 26,
+    "cellHeight": 39,
+    "anchorX": 13,
+    "anchorY": 33,
+    "order": "第 0 列车头朝屏幕上方（背对镜头），往右每列顺时针转 360/count 度"
+  },
+  "stats": {
+    "solidVoxels": 7102,
+    "emissiveVoxels": 3148
+  },
+  "qa": {
+    "ok": true,
+    "notes": [],
+    "parts": 1,
+    "brightness": 175
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "name": "helicopter",
+  "kit": "1.1",
+  "sliceWidth": 48,
+  "sliceHeight": 68,
+  "layers": 30,
+  "frames": 1,
+  "lights": 16,
+  "fps": 8,
+  "stripWidth": 1440,
+  "stripHeight": 1088,
+  "stripImage": "helicopter_strip.png",
+  "emissiveImage": "helicopter_emissive.png",
+  "shadowImage": "helicopter_shadow.png",
+  "defaultScale": 5,
+  "defaultHover": 36,
+  "glowLayers": [
+    10,
+    11,
+    12,
+    13,
+    15,
+    16,
+    17,
+    18,
+    22,
+    28
+  ],
+  "previewImage": "helicopter_preview.png",
+  "directions": {
+    "image": "helicopter_dirs16.png",
+    "count": 16,
+    "rows": 1,
+    "cellWidth": 68,
+    "cellHeight": 55,
+    "anchorX": 34,
+    "anchorY": 41,
+    "order": "第 0 列车头朝屏幕上方（背对镜头），往右每列顺时针转 360/count 度"
+  },
+  "stats": {
+    "solidVoxels": 7386,
+    "emissiveVoxels": 88
+  },
+  "qa": {
+    "ok": true,
+    "notes": [],
+    "parts": 1,
+    "brightness": 93
+  }
+}

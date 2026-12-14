@@ -1,0 +1,67 @@
+{
+  "name": "ice_cream_truck",
+  "size": [50, 66, 64],
+  "defaultScale": 5,
+  "palette": {
+    "cream": "#fff1d4", "pink": "#f2809f", "pinkDeep": "#d95f86", "mint": "#7fd6bf", "white": "#fff8ee",
+    "tire": "#454955", "hub": "#dfe4ea", "chrome": "#c3ccd6", "under": "#6a6f7d",
+    "glass": "#7cc8e6", "glassHi": "#c4eefa", "inside": "#ffcf7a", "lamp": "#fff1a8", "tail": "#ff5a5a",
+    "waffle": "#f0b45e", "waffleLine": "#cf8b45", "straw": "#f7a3bb", "vanilla": "#fff3d6", "choco": "#9a6244", "cherry": "#ea3b4e", "leaf": "#5fb86f"
+  },
+  "ops": [
+    { "note": "底盘", "type": "box", "from": [15, 7, 4], "to": [34, 60, 7], "color": "under" },
+    { "note": "车头鼻子", "type": "box", "from": [14, 5, 6], "to": [35, 18, 15], "color": "pink", "round": 2 },
+    { "note": "驾驶室和挡风玻璃，往后斜", "type": "taperBox", "cx": 24.5, "cy": 16, "z0": 15, "z1": 26, "rx0": 10.5, "ry0": 7.5, "rx1": 10, "ry1": 4, "shiftY": 3, "color": "glass" },
+    { "note": "货厢", "type": "box", "from": [13, 20, 7], "to": [36, 61, 29], "color": "cream", "round": 2 },
+    { "note": "下半截粉色", "type": "box", "paint": true, "from": [12, 19, 7], "to": [37, 62, 13], "color": "pink" },
+    { "note": "薄荷腰线", "type": "box", "paint": true, "from": [12, 19, 14], "to": [37, 62, 15], "color": "mint" },
+    { "note": "车顶", "type": "box", "from": [12, 18, 29], "to": [37, 62, 31], "color": "pink", "round": 2 },
+    { "note": "驾驶室顶", "type": "box", "from": [14, 13, 26], "to": [35, 21, 28], "color": "pink", "round": 2 },
+
+    { "note": "窗框立柱", "type": "line", "from": [14, 9, 15], "to": [15, 15, 26], "r": 1, "color": "pink", "mirrorX": true },
+    { "note": "玻璃反光", "type": "box", "paint": true, "from": [18, 6, 18], "to": [21, 14, 24], "color": "glassHi" },
+    { "note": "格栅", "type": "box", "from": [20, 4, 8], "to": [29, 5, 11], "color": "chrome", "metallic": true },
+    { "note": "前保险杠", "type": "box", "from": [13, 3, 4], "to": [36, 5, 6], "color": "chrome", "metallic": true },
+    { "note": "后保险杠", "type": "box", "from": [14, 61, 4], "to": [35, 63, 6], "color": "chrome", "metallic": true },
+    { "note": "大灯", "type": "cylinderY", "cx": 17, "cz": 11, "y0": 3, "y1": 5, "r": 2.6, "color": "lamp", "emissive": true, "mirrorX": true },
+    { "note": "尾灯", "type": "box", "from": [14, 61, 9], "to": [16, 62, 12], "color": "tail", "emissive": true, "mirrorX": true },
+    { "note": "后门窗和门缝", "type": "box", "paint": true, "from": [17, 61, 18], "to": [32, 62, 25], "color": "glass" },
+    { "type": "box", "paint": true, "from": [24, 61, 8], "to": [25, 62, 28], "color": "pinkDeep" },
+
+    { "note": "车轮", "type": "cylinderX", "x0": 11, "x1": 16, "cy": 13, "cz": 5, "r": 5, "color": "tire", "mirrorX": true },
+    { "type": "cylinderX", "x0": 11, "x1": 16, "cy": 50, "cz": 5, "r": 5, "color": "tire", "mirrorX": true },
+    { "type": "cylinderX", "x0": 10, "x1": 12, "cy": 13, "cz": 5, "r": 2.3, "color": "hub", "metallic": true, "mirrorX": true },
+    { "type": "cylinderX", "x0": 10, "x1": 12, "cy": 50, "cz": 5, "r": 2.3, "color": "hub", "metallic": true, "mirrorX": true },
+
+    { "note": "右边：售卖窗口", "type": "clearBox", "from": [33, 27, 16], "to": [37, 49, 25] },
+    { "note": "窗里的暖光", "type": "box", "from": [31, 27, 16], "to": [32, 49, 25], "color": "inside", "emissive": true },
+    { "note": "台面", "type": "box", "from": [33, 25, 14], "to": [41, 51, 15], "color": "white" },
+    { "note": "台面上四桶冰淇淋", "type": "box", "from": [37, 27, 16], "to": [40, 30, 18], "color": "straw" },
+    { "type": "box", "from": [37, 33, 16], "to": [40, 36, 18], "color": "mint" },
+    { "type": "box", "from": [37, 39, 16], "to": [40, 42, 18], "color": "choco" },
+    { "type": "box", "from": [37, 45, 16], "to": [40, 48, 18], "color": "lamp" },
+    { "note": "雨棚，贴着车顶沿，短一点别挡窗口", "type": "box", "from": [37, 24, 28], "to": [39, 52, 30], "color": "white" },
+    { "type": "box", "from": [39, 24, 26], "to": [41, 52, 29], "color": "white" },
+    { "note": "雨棚红条", "type": "box", "paint": true, "from": [38, 24, 25], "to": [42, 26, 31], "color": "cherry", "repeat": { "n": 5, "step": [0, 6, 0] } },
+
+    { "note": "左边招牌：雪糕、甜筒、雪糕", "type": "box", "from": [11, 25, 16], "to": [12, 55, 27], "color": "mint" },
+    { "note": "两支竖着的雪糕", "type": "box", "from": [10, 28, 20], "to": [11, 32, 26], "color": "straw", "repeat": { "n": 2, "step": [0, 20, 0] } },
+    { "type": "box", "paint": true, "from": [9, 28, 24], "to": [11, 32, 26], "color": "choco", "repeat": { "n": 2, "step": [0, 20, 0] } },
+    { "type": "box", "from": [10, 29, 17], "to": [11, 31, 19], "color": "waffle", "repeat": { "n": 2, "step": [0, 20, 0] } },
+    { "note": "中间的甜筒", "type": "box", "from": [10, 37, 22], "to": [11, 43, 26], "color": "white" },
+    { "type": "box", "from": [10, 37, 20], "to": [11, 43, 21], "color": "waffle" },
+    { "type": "box", "from": [10, 38, 18], "to": [11, 42, 19], "color": "waffle" },
+    { "type": "box", "from": [10, 39, 17], "to": [11, 41, 17], "color": "waffle" },
+
+    { "note": "车顶大甜筒：底座", "type": "cylinderZ", "cx": 24.5, "cy": 42, "z0": 32, "z1": 33, "r": 5, "color": "mint" },
+    { "note": "脆筒", "type": "cone", "cx": 24.5, "cy": 42, "z0": 33, "z1": 46, "r0": 2.6, "r1": 7.5, "color": "waffle" },
+    { "type": "cylinderZ", "paint": true, "cx": 24.5, "cy": 42, "z0": 37, "z1": 37, "r": 10, "color": "waffleLine", "repeat": { "n": 3, "step": [0, 0, 4] } },
+    { "type": "line", "paint": true, "from": [27.5, 42, 33], "to": [32, 42, 46], "r": 0.8, "color": "waffleLine", "radial": { "n": 8, "cx": 24.5, "cy": 42 } },
+    { "note": "草莓球和往下淌的边", "type": "ellipsoid", "center": [24.5, 42, 49], "radius": [9, 9, 5.5], "color": "straw" },
+    { "type": "ellipsoid", "center": [31, 42, 46], "radius": [2, 2, 3], "color": "straw", "radial": { "n": 6, "cx": 24.5, "cy": 42 } },
+    { "note": "香草球", "type": "ellipsoid", "center": [24.5, 42, 54.5], "radius": [6.5, 6.5, 4.5], "color": "vanilla" },
+    { "note": "巧克力酱和往下淌的几道", "type": "ellipsoid", "center": [24.5, 42, 57.5], "radius": [5.5, 5.5, 2.5], "color": "choco" },
+    { "type": "ellipsoid", "center": [29, 42, 56], "radius": [2, 1.7, 2.6], "color": "choco", "radial": { "n": 5, "cx": 24.5, "cy": 42 } },
+    { "note": "樱桃", "type": "ellipsoid", "center": [24.5, 42, 61], "radius": [2.8, 2.8, 2.5], "color": "cherry" }
+  ]
+}

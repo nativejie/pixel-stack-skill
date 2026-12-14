@@ -1,0 +1,288 @@
+{
+  "name": "magic_sword",
+  "size": [
+    40,
+    40,
+    48
+  ],
+  "defaultScale": 4.8,
+  "defaultHover": 0,
+  "palette": {
+    "stoneDark": "#3e4652",
+    "stoneMid": "#5b6575",
+    "stoneHi": "#7c889c",
+    "moss": "#477a45",
+    "rune": "#4cf0ff",
+    "bladeDark": "#8fa2b5",
+    "bladeHi": "#dcebf7",
+    "gold": "#e8b43c",
+    "goldDark": "#a6751d",
+    "grip": "#3c284f",
+    "gem": "#ff3355"
+  },
+  "ops": [
+    {
+      "type": "taperBox",
+      "cx": 19.5,
+      "cy": 19.5,
+      "z0": 0,
+      "z1": 4,
+      "rx0": 14,
+      "ry0": 14,
+      "rx1": 11.5,
+      "ry1": 11.5,
+      "color": "stoneDark"
+    },
+    {
+      "type": "taperBox",
+      "cx": 19.5,
+      "cy": 19.5,
+      "z0": 4,
+      "z1": 9,
+      "rx0": 10.5,
+      "ry0": 10.5,
+      "rx1": 7.5,
+      "ry1": 7.5,
+      "color": "stoneMid"
+    },
+    {
+      "type": "box",
+      "from": [
+        10,
+        10,
+        4
+      ],
+      "to": [
+        13,
+        14,
+        7
+      ],
+      "color": "moss"
+    },
+    {
+      "type": "box",
+      "from": [
+        26,
+        24,
+        4
+      ],
+      "to": [
+        29,
+        28,
+        7
+      ],
+      "color": "moss"
+    },
+    {
+      "type": "box",
+      "from": [
+        11,
+        19,
+        4
+      ],
+      "to": [
+        13,
+        20,
+        5
+      ],
+      "color": "rune",
+      "emissive": true,
+      "mirrorX": true
+    },
+    {
+      "type": "box",
+      "from": [
+        19,
+        11,
+        4
+      ],
+      "to": [
+        20,
+        13,
+        5
+      ],
+      "color": "rune",
+      "emissive": true
+    },
+    {
+      "type": "box",
+      "from": [
+        19,
+        26,
+        4
+      ],
+      "to": [
+        20,
+        28,
+        5
+      ],
+      "color": "rune",
+      "emissive": true
+    },
+    {
+      "type": "box",
+      "from": [
+        15,
+        18.5,
+        9
+      ],
+      "to": [
+        24,
+        20.5,
+        30
+      ],
+      "color": "bladeDark",
+      "metallic": true
+    },
+    {
+      "type": "box",
+      "from": [
+        16,
+        18,
+        9
+      ],
+      "to": [
+        23,
+        21,
+        30
+      ],
+      "color": "bladeHi",
+      "metallic": true
+    },
+    {
+      "type": "box",
+      "from": [
+        18.5,
+        17.6,
+        10
+      ],
+      "to": [
+        20.5,
+        21.4,
+        29
+      ],
+      "color": "rune",
+      "emissive": true
+    },
+    {
+      "type": "box",
+      "from": [
+        8,
+        17.5,
+        30
+      ],
+      "to": [
+        31,
+        21.5,
+        33
+      ],
+      "color": "gold",
+      "metallic": true
+    },
+    {
+      "type": "box",
+      "from": [
+        6,
+        18,
+        32
+      ],
+      "to": [
+        9,
+        21,
+        35
+      ],
+      "color": "gold",
+      "metallic": true,
+      "mirrorX": true
+    },
+    {
+      "type": "box",
+      "from": [
+        17,
+        17,
+        29
+      ],
+      "to": [
+        22,
+        22,
+        34
+      ],
+      "color": "goldDark",
+      "metallic": true
+    },
+    {
+      "type": "box",
+      "from": [
+        18.5,
+        16.5,
+        30.5
+      ],
+      "to": [
+        20.5,
+        22.5,
+        32.5
+      ],
+      "color": "gem",
+      "emissive": true
+    },
+    {
+      "type": "cylinderZ",
+      "cx": 19.5,
+      "cy": 19.5,
+      "z0": 34,
+      "z1": 42,
+      "r": 2.2,
+      "color": "grip"
+    },
+    {
+      "type": "cylinderZ",
+      "cx": 19.5,
+      "cy": 19.5,
+      "z0": 36,
+      "z1": 37,
+      "r": 2.5,
+      "color": "gold",
+      "metallic": true
+    },
+    {
+      "type": "cylinderZ",
+      "cx": 19.5,
+      "cy": 19.5,
+      "z0": 39,
+      "z1": 40,
+      "r": 2.5,
+      "color": "gold",
+      "metallic": true
+    },
+    {
+      "type": "ellipsoid",
+      "center": [
+        19.5,
+        19.5,
+        44
+      ],
+      "radius": [
+        3.2,
+        3.2,
+        2.8
+      ],
+      "color": "gold",
+      "metallic": true
+    },
+    {
+      "type": "box",
+      "from": [
+        19,
+        19,
+        46
+      ],
+      "to": [
+        20,
+        20,
+        47
+      ],
+      "color": "rune",
+      "emissive": true
+    }
+  ]
+}

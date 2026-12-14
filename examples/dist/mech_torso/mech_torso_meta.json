@@ -1,0 +1,51 @@
+{
+  "name": "mech_torso",
+  "kit": "1.1",
+  "sliceWidth": 48,
+  "sliceHeight": 48,
+  "layers": 26,
+  "frames": 1,
+  "lights": 16,
+  "fps": 8,
+  "stripWidth": 1248,
+  "stripHeight": 768,
+  "stripImage": "mech_torso_strip.png",
+  "emissiveImage": "mech_torso_emissive.png",
+  "shadowImage": "mech_torso_shadow.png",
+  "defaultScale": 4.8,
+  "defaultHover": 0,
+  "glowLayers": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    18,
+    19,
+    20,
+    21,
+    22
+  ],
+  "previewImage": "mech_torso_preview.png",
+  "directions": {
+    "image": "mech_torso_dirs16.png",
+    "count": 16,
+    "rows": 1,
+    "cellWidth": 58,
+    "cellHeight": 39,
+    "anchorX": 29,
+    "anchorY": 29,
+    "order": "第 0 列车头朝屏幕上方（背对镜头），往右每列顺时针转 360/count 度"
+  },
+  "stats": {
+    "solidVoxels": 11321,
+    "emissiveVoxels": 468
+  },
+  "qa": {
+    "ok": true,
+    "notes": [],
+    "parts": 1,
+    "brightness": 107
+  }
+}

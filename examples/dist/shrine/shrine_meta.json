@@ -1,0 +1,55 @@
+{
+  "name": "shrine",
+  "kit": "1.1",
+  "sliceWidth": 48,
+  "sliceHeight": 48,
+  "layers": 52,
+  "frames": 1,
+  "lights": 16,
+  "fps": 8,
+  "stripWidth": 2496,
+  "stripHeight": 768,
+  "stripImage": "shrine_strip.png",
+  "emissiveImage": "shrine_emissive.png",
+  "shadowImage": "shrine_shadow.png",
+  "defaultScale": 5,
+  "defaultHover": 4,
+  "glowLayers": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    30,
+    31,
+    32,
+    33,
+    34
+  ],
+  "previewImage": "shrine_preview.png",
+  "directions": {
+    "image": "shrine_dirs16.png",
+    "count": 16,
+    "rows": 1,
+    "cellWidth": 50,
+    "cellHeight": 56,
+    "anchorX": 25,
+    "anchorY": 42,
+    "order": "第 0 列车头朝屏幕上方（背对镜头），往右每列顺时针转 360/count 度"
+  },
+  "stats": {
+    "solidVoxels": 22851,
+    "emissiveVoxels": 470
+  },
+  "qa": {
+    "ok": true,
+    "notes": [],
+    "parts": 1,
+    "brightness": 78
+  }
+}

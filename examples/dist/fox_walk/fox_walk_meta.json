@@ -1,0 +1,46 @@
+{
+  "name": "fox_walk",
+  "kit": "1.1",
+  "sliceWidth": 37,
+  "sliceHeight": 37,
+  "layers": 45,
+  "frames": 8,
+  "lights": 8,
+  "fps": 12,
+  "stripWidth": 1665,
+  "stripHeight": 2368,
+  "stripImage": "fox_walk_strip.png",
+  "emissiveImage": "fox_walk_emissive.png",
+  "shadowImage": "fox_walk_shadow.png",
+  "defaultScale": 5,
+  "defaultHover": 0,
+  "glowLayers": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "previewImage": "fox_walk_preview.png",
+  "directions": {
+    "image": "fox_walk_dirs16.png",
+    "count": 16,
+    "rows": 8,
+    "cellWidth": 30,
+    "cellHeight": 46,
+    "anchorX": 15,
+    "anchorY": 41,
+    "order": "第 0 列车头朝屏幕上方（背对镜头），往右每列顺时针转 360/count 度"
+  },
+  "stats": {
+    "solidVoxels": 4091,
+    "emissiveVoxels": 48
+  },
+  "qa": {
+    "ok": true,
+    "notes": [],
+    "parts": 1,
+    "brightness": 184
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "name": "mech_torso",
+  "size": [
+    48,
+    48,
+    26
+  ],
+  "defaultScale": 4.8,
+  "defaultHover": 0,
+  "palette": {
+    "darkMetal": "#242b33",
+    "armorDark": "#394654",
+    "armorMid": "#526478",
+    "armorHi": "#748aa1",
+    "orange": "#e05232",
+    "visor": "#4df2ff",
+    "glowRed": "#ff3b3b",
+    "barrel": "#2d3540"
+  },
+  "ops": [
+    {
+      "type": "taperBox",
+      "cx": 23.5,
+      "cy": 24,
+      "z0": 0,
+      "z1": 16,
+      "rx0": 7.5,
+      "ry0": 7.5,
+      "rx1": 10.5,
+      "ry1": 9.5,
+      "color": "armorMid"
+    },
+    {
+      "type": "box",
+      "from": [
+        14,
+        15,
+        11
+      ],
+      "to": [
+        33,
+        31,
+        17
+      ],
+      "color": "armorHi"
+    },
+    {
+      "type": "box",
+      "from": [
+        17,
+        13,
+        8
+      ],
+      "to": [
+        30,
+        16,
+        13
+      ],
+      "color": "darkMetal",
+      "metallic": true
+    },
+    {
+      "type": "box",
+      "from": [
+        18,
+        12,
+        9
+      ],
+      "to": [
+        29,
+        14,
+        12
+      ],
+      "color": "visor",
+      "emissive": true
+    },
+    {
+      "type": "box",
+      "from": [
+        15,
+        16,
+        15
+      ],
+      "to": [
+        17,
+        29,
+        17
+      ],
+      "color": "orange",
+      "mirrorX": true
+    },
+    {
+      "type": "box",
+      "from": [
+        5,
+        17,
+        8
+      ],
+      "to": [
+        13,
+        30,
+        18
+      ],
+      "color": "armorDark",
+      "metallic": true,
+      "mirrorX": true
+    },
+    {
+      "type": "box",
+      "from": [
+        6,
+        18,
+        16
+      ],
+      "to": [
+        12,
+        29,
+        19
+      ],
+      "color": "orange",
+      "mirrorX": true
+    },
+    {
+      "type": "cylinderY",
+      "cx": 8.5,
+      "y0": 1,
+      "y1": 19,
+      "cz": 10.5,
+      "r": 2.1,
+      "color": "barrel",
+      "metallic": true,
+      "mirrorX": true
+    },
+    {
+      "type": "box",
+      "from": [
+        8,
+        2,
+        11.5
+      ],
+      "to": [
+        9,
+        16,
+        12.5
+      ],
+      "color": "visor",
+      "emissive": true,
+      "mirrorX": true
+    },
+    {
+      "type": "box",
+      "from": [
+        7,
+        1,
+        9
+      ],
+      "to": [
+        10,
+        3,
+        12
+      ],
+      "color": "darkMetal",
+      "metallic": true,
+      "mirrorX": true
+    },
+    {
+      "type": "box",
+      "from": [
+        15,
+        25,
+        17
+      ],
+      "to": [
+        21,
+        33,
+        23
+      ],
+      "color": "armorDark",
+      "metallic": true,
+      "mirrorX": true
+    },
+    {
+      "type": "box",
+      "from": [
+        16,
+        24,
+        18
+      ],
+      "to": [
+        20,
+        25,
+        22
+      ],
+      "color": "glowRed",
+      "emissive": true,
+      "mirrorX": true
+    },
+    {
+      "type": "box",
+      "from": [
+        19,
+        32,
+        6
+      ],
+      "to": [
+        28,
+        36,
+        14
+      ],
+      "color": "darkMetal",
+      "metallic": true
+    },
+    {
+      "type": "box",
+      "from": [
+        21,
+        36,
+        8
+      ],
+      "to": [
+        26,
+        37,
+        12
+      ],
+      "color": "visor",
+      "emissive": true
+    },
+    {
+      "type": "line",
+      "from": [
+        31,
+        29,
+        17
+      ],
+      "to": [
+        33,
+        31,
+        25
+      ],
+      "color": "armorHi",
+      "r": 0.7
+    }
+  ]
+}

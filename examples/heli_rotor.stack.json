@@ -1,0 +1,27 @@
+{
+  "name": "heli_rotor",
+  "size": [53, 53, 5],
+  "defaultScale": 5.0,
+  "defaultHover": 0,
+  "palette": {
+    "hub": "#56616e",
+    "cap": "#d97b29",
+    "blade": "#4a5563",
+    "bladeHi": "#7a8898",
+    "tip": "#ffc43d"
+  },
+  "ops": [
+    { "type": "cylinderZ", "cx": 26, "cy": 26, "z0": 0, "z1": 3, "r": 3.4, "color": "hub", "metallic": true },
+    { "type": "cylinderZ", "cx": 26, "cy": 26, "z0": 3, "z1": 4, "r": 1.8, "color": "cap" },
+
+    { "type": "box", "from": [4, 25, 2], "to": [48, 27, 2], "color": "blade", "metallic": true },
+    { "type": "box", "from": [6, 26, 3], "to": [46, 26, 3], "color": "bladeHi", "metallic": true },
+    { "type": "box", "from": [1, 25, 2], "to": [4, 27, 2], "color": "tip", "emissive": true },
+    { "type": "box", "from": [48, 25, 2], "to": [51, 27, 2], "color": "tip", "emissive": true },
+
+    { "type": "box", "from": [25, 4, 2], "to": [27, 48, 2], "color": "blade", "metallic": true },
+    { "type": "box", "from": [26, 6, 3], "to": [26, 46, 3], "color": "bladeHi", "metallic": true },
+    { "type": "box", "from": [25, 1, 2], "to": [27, 4, 2], "color": "tip", "emissive": true },
+    { "type": "box", "from": [25, 48, 2], "to": [27, 51, 2], "color": "tip", "emissive": true }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "name": "cyber_car",
+  "kit": "1.1",
+  "sliceWidth": 44,
+  "sliceHeight": 60,
+  "layers": 26,
+  "frames": 1,
+  "lights": 16,
+  "fps": 8,
+  "stripWidth": 1144,
+  "stripHeight": 960,
+  "stripImage": "cyber_car_strip.png",
+  "emissiveImage": "cyber_car_emissive.png",
+  "shadowImage": "cyber_car_shadow.png",
+  "defaultScale": 5.5,
+  "defaultHover": 0,
+  "glowLayers": [
+    5,
+    6,
+    7,
+    9,
+    10,
+    11
+  ],
+  "previewImage": "cyber_car_preview.png",
+  "directions": {
+    "image": "cyber_car_dirs16.png",
+    "count": 16,
+    "rows": 1,
+    "cellWidth": 60,
+    "cellHeight": 49,
+    "anchorX": 30,
+    "anchorY": 35,
+    "order": "第 0 列车头朝屏幕上方（背对镜头），往右每列顺时针转 360/count 度"
+  },
+  "stats": {
+    "solidVoxels": 17350,
+    "emissiveVoxels": 198
+  },
+  "qa": {
+    "ok": true,
+    "notes": [],
+    "parts": 1,
+    "brightness": 138
+  }
+}

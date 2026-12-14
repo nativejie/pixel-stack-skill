@@ -1,0 +1,50 @@
+{
+  "name": "gunship",
+  "kit": "1.1",
+  "sliceWidth": 56,
+  "sliceHeight": 52,
+  "layers": 36,
+  "frames": 1,
+  "lights": 16,
+  "fps": 8,
+  "stripWidth": 2016,
+  "stripHeight": 832,
+  "stripImage": "gunship_strip.png",
+  "emissiveImage": "gunship_emissive.png",
+  "shadowImage": "gunship_shadow.png",
+  "defaultScale": 5,
+  "defaultHover": 38,
+  "glowLayers": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    26
+  ],
+  "previewImage": "gunship_preview.png",
+  "directions": {
+    "image": "gunship_dirs16.png",
+    "count": 16,
+    "rows": 1,
+    "cellWidth": 54,
+    "cellHeight": 45,
+    "anchorX": 27,
+    "anchorY": 37,
+    "order": "第 0 列车头朝屏幕上方（背对镜头），往右每列顺时针转 360/count 度"
+  },
+  "stats": {
+    "solidVoxels": 8512,
+    "emissiveVoxels": 184
+  },
+  "qa": {
+    "ok": true,
+    "notes": [],
+    "parts": 1,
+    "brightness": 91
+  }
+}

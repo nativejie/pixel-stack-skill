@@ -1,0 +1,49 @@
+{
+  "name": "icecream_van",
+  "size": [44, 64, 50],
+  "palette": {
+    "tire": "#3a3d47", "rim": "#dfe4ea", "chassis": "#6b5a66",
+    "cream": "#fbe9c8", "creamLo": "#e9cfa4", "pink": "#f07fa0", "pinkHi": "#ff9fb8",
+    "mint": "#7fd3b8", "glass": "#69b7d6", "wood": "#b9793f", "dark": "#6d4455",
+    "cone": "#d9a05b", "coneLo": "#b57f3f", "scoop": "#ff9fb8", "vanilla": "#fff1cf", "cherry": "#e04040",
+    "lamp": "#fff1a8", "tail": "#ff5b5b"
+  },
+  "ops": [
+    { "note": "底盘和四个轮子", "type": "box", "from": [10, 5, 3], "to": [33, 58, 6], "color": "chassis" },
+    { "type": "cylinderX", "x0": 8, "x1": 12, "cy": 14, "cz": 4, "r": 4.6, "color": "tire", "mirrorX": true },
+    { "type": "cylinderX", "x0": 7, "x1": 8, "cy": 14, "cz": 4, "r": 2.2, "color": "rim", "mirrorX": true },
+    { "type": "cylinderX", "x0": 8, "x1": 12, "cy": 48, "cz": 4, "r": 4.6, "color": "tire", "mirrorX": true },
+    { "type": "cylinderX", "x0": 7, "x1": 8, "cy": 48, "cz": 4, "r": 2.2, "color": "rim", "mirrorX": true },
+
+    { "note": "车头", "type": "box", "from": [10, 4, 6], "to": [33, 20, 14], "color": "pink", "round": 2 },
+    { "type": "taperBox", "cx": 21.5, "cy": 16, "z0": 14, "z1": 24, "rx0": 11, "ry0": 8, "rx1": 10, "ry1": 4, "shiftY": 3, "color": "pinkHi" },
+    { "type": "box", "paint": true, "from": [12, 5, 15], "to": [31, 14, 22], "color": "glass" },
+    { "type": "box", "paint": true, "from": [9, 13, 16], "to": [34, 18, 22], "color": "glass" },
+    { "type": "box", "from": [10, 3, 5], "to": [33, 4, 7], "color": "rim" },
+    { "type": "box", "from": [12, 3, 9], "to": [14, 4, 11], "color": "lamp", "emissive": true, "mirrorX": true },
+
+    { "note": "货厢", "type": "box", "from": [9, 20, 6], "to": [34, 59, 27], "color": "cream", "round": 2 },
+    { "type": "box", "paint": true, "from": [9, 20, 6], "to": [34, 59, 11], "color": "pink" },
+    { "type": "box", "paint": true, "from": [9, 20, 12], "to": [34, 59, 12], "color": "mint" },
+    { "type": "box", "from": [11, 59, 8], "to": [13, 60, 10], "color": "tail", "emissive": true, "mirrorX": true },
+
+    { "note": "售货窗和柜台", "type": "clearBox", "from": [32, 28, 14], "to": [34, 50, 22] },
+    { "type": "box", "from": [31, 28, 14], "to": [31, 50, 22], "color": "dark" },
+    { "type": "box", "from": [32, 27, 13], "to": [37, 51, 13], "color": "wood" },
+
+    { "note": "条纹雨棚，一条粉一条奶油，各重复几次", "type": "box", "from": [34, 26, 23], "to": [38, 28, 24], "color": "pink", "repeat": { "n": 5, "step": [0, 6, 0] }},
+    { "type": "box", "from": [34, 29, 23], "to": [38, 31, 24], "color": "vanilla", "repeat": { "n": 4, "step": [0, 6, 0] }},
+
+    { "note": "车顶的大甜筒", "type": "cone", "cx": 21.5, "cy": 40, "z0": 27, "z1": 38, "r0": 2, "r1": 6.4, "color": "cone" },
+    { "type": "box", "paint": true, "from": [14, 33, 29], "to": [29, 47, 29], "color": "coneLo" },
+    { "type": "box", "paint": true, "from": [14, 33, 32], "to": [29, 47, 32], "color": "coneLo" },
+    { "type": "box", "paint": true, "from": [14, 33, 35], "to": [29, 47, 35], "color": "coneLo" },
+    { "type": "ellipsoid", "center": [21.5, 40, 40], "radius": [7.5, 7.5, 4.5], "color": "scoop" },
+    { "type": "ellipsoid", "center": [21.5, 40, 44], "radius": [5, 5, 3.4], "color": "vanilla" },
+    { "type": "ellipsoid", "center": [21.5, 40, 48], "radius": [1.8, 1.8, 1.8], "color": "cherry" },
+
+    { "note": "巧克力米，绕着冰淇淋转一圈", "type": "box", "from": [28, 40, 41], "to": [28, 40, 42], "color": "dark", "radial": { "n": 7, "cx": 21.5, "cy": 40 }},
+
+    { "note": "车顶一圈彩灯", "type": "box", "from": [10, 23, 28], "to": [10, 23, 28], "color": "lamp", "emissive": true, "mirrorX": true, "repeat": { "n": 7, "step": [0, 5, 0] }}
+  ]
+}

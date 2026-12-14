@@ -1,0 +1,45 @@
+{
+  "name": "icecream_van",
+  "kit": "1.1",
+  "sliceWidth": 44,
+  "sliceHeight": 64,
+  "layers": 50,
+  "frames": 1,
+  "lights": 16,
+  "fps": 8,
+  "stripWidth": 2200,
+  "stripHeight": 1024,
+  "stripImage": "icecream_van_strip.png",
+  "emissiveImage": "icecream_van_emissive.png",
+  "shadowImage": "icecream_van_shadow.png",
+  "defaultScale": 5,
+  "defaultHover": 0,
+  "glowLayers": [
+    8,
+    9,
+    10,
+    11,
+    28
+  ],
+  "previewImage": "icecream_van_preview.png",
+  "directions": {
+    "image": "icecream_van_dirs16.png",
+    "count": 16,
+    "rows": 1,
+    "cellWidth": 64,
+    "cellHeight": 63,
+    "anchorX": 32,
+    "anchorY": 47,
+    "order": "第 0 列车头朝屏幕上方（背对镜头），往右每列顺时针转 360/count 度"
+  },
+  "stats": {
+    "solidVoxels": 34454,
+    "emissiveVoxels": 86
+  },
+  "qa": {
+    "ok": true,
+    "notes": [],
+    "parts": 1,
+    "brightness": 205
+  }
+}

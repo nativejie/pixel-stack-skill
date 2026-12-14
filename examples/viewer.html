@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>pixel-stack-skill v1.1 · 例子查看器</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0f151b; color: #eef2f7; overflow: hidden; user-select: none;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
+    }
+    canvas#c { display: block; width: 100vw; height: 100vh; cursor: crosshair; }
+    .hud-stack {
+      position: fixed; top: 12px; left: 12px; right: 12px;
+      display: flex; flex-direction: column; gap: 7px;
+      pointer-events: none; z-index: 10;
+    }
+    .top-bar {
+      display: flex; flex-wrap: wrap; gap: 7px; align-items: center; justify-content: space-between;
+    }
+    .group {
+      pointer-events: auto;
+      display: flex; flex-wrap: wrap; gap: 5px; align-items: center;
+      background: rgba(16, 21, 28, 0.88); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px; padding: 6px 8px; backdrop-filter: blur(10px);
+    }
+    .tag {
+      font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: #7ef2a6;
+      padding: 3px 8px; border-radius: 999px; background: rgba(70,224,127,0.12);
+      border: 1px solid rgba(70,224,127,0.3);
+    }
+    button {
+      padding: 5px 10px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.06); color: #e2e8f0; cursor: pointer;
+      font-size: 12px; font-weight: 600; transition: all 0.14s ease;
+    }
+    button:hover { background: rgba(255,255,255,0.13); }
+    button.active { background: #e05232; border-color: #e05232; color: #fff; }
+    button.reveal {
+      background: linear-gradient(135deg, #e05232, #f07638);
+      border-color: #ff8c59; color: #fff; font-weight: 700;
+    }
+    .hint {
+      align-self: flex-start;
+      font-size: 12px; color: #cbd5e1; text-shadow: 0 1px 6px rgba(0,0,0,0.8);
+      background: rgba(12, 17, 22, 0.72); padding: 5px 10px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .strip-box {
+      position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 10;
+      background: rgba(16, 21, 28, 0.90); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px; padding: 7px 12px; display: flex; align-items: center; gap: 14px;
+      backdrop-filter: blur(10px);
+    }
+    .strip-box img {
+      height: 50px; image-rendering: pixelated;
+      background: repeating-conic-gradient(#1f2630 0% 25%, #161b22 0% 50%) 50% / 10px 10px;
+      border-radius: 6px; padding: 3px;
+    }
+    .meta {
+      min-width: 240px; font-family: ui-monospace, Menlo, monospace; font-size: 11px;
+      color: #a9bacd; line-height: 1.5;
+    }
+    .meta strong { display: block; color: #fff; font-size: 12px; font-family: -apple-system, sans-serif; }
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+
+  <div class="hud-stack">
+    <div class="top-bar">
+      <div class="group">
+        <span class="tag">ZERO 3D ENGINE · PURE PNG</span>
+        <button data-m="props" class="active">💎 游戏道具展台</button>
+        <button data-m="heli">🚁 武装直升机</button>
+        <button data-m="train">🚂 蒸汽小火车</button>
+        <button data-m="ship">⚓ 海盗帆船</button>
+        <button data-m="mech">🤖 双足机甲</button>
+        <button data-m="car">🏎️ 漂移超跑</button>
+        <button data-m="tower">🗼 3D OBJ直切</button>
+      </div>
+      <div class="group">
+        <button class="reveal" id="revealBtn">⚡ 一键拆穿 2D 纸片（展开 ⇄ 合体）</button>
+        <button id="autoBtn" class="active">演示巡航：开</button>
+      </div>
+    </div>
+    <div class="hint" id="hint">加载中...</div>
+  </div>
+
+  <div class="strip-box">
+    <div class="meta" id="info"><strong>加载中...</strong></div>
+    <div style="overflow-x:auto; flex:1;"><img id="stripImg" alt="png strip" /></div>
+  </div>
+
+  <script type="module">
+    import { loadSpriteStack, drawSpriteStack, drawRiggedStack, PixelGrassField } from "../runtime/stack2d-engine.js";
+
+    const canvas = document.getElementById("c");
+    const ctx = canvas.getContext("2d");
+    const qp = new URLSearchParams(location.search);
+
+    let W = window.innerWidth, H = window.innerHeight;
+    const grass = new PixelGrassField(4200, W, H);
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth; H = window.innerHeight;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      grass.init(W, H);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    // 全部加载 CLI 烘焙出的真实 PNG 切片资产
+    const [heli, heliRotor, car, tower, shrine, mechLegs, mechTorso, ship, train, trainCar, chest, campfire, potion, sword, van] = await Promise.all([
+      loadSpriteStack("./dist/helicopter/helicopter_meta.json"),
+      loadSpriteStack("./dist/heli_rotor/heli_rotor_meta.json"),
+      loadSpriteStack("./dist/cyber_car/cyber_car_meta.json"),
+      loadSpriteStack("./dist/crystal_tower/crystal_tower_meta.json"),
+      loadSpriteStack("./dist/shrine/shrine_meta.json"),
+      loadSpriteStack("./dist/mech_legs/mech_legs_meta.json"),
+      loadSpriteStack("./dist/mech_torso/mech_torso_meta.json"),
+      loadSpriteStack("./dist/pirate_ship/pirate_ship_meta.json"),
+      loadSpriteStack("./dist/steam_train/steam_train_meta.json"),
+      loadSpriteStack("./dist/train_car/train_car_meta.json"),
+      loadSpriteStack("./dist/chest_open/chest_open_meta.json"),
+      loadSpriteStack("./dist/campfire/campfire_meta.json"),
+      loadSpriteStack("./dist/potion/potion_meta.json"),
+      loadSpriteStack("./dist/magic_sword/magic_sword_meta.json"),
+      loadSpriteStack("./dist/icecream_van/icecream_van_meta.json"),
+    ]);
+
+    const state = {
+      mode: qp.get("mode") || "props",
+      propFocus: qp.get("prop") || "all",
+      autoPilot: qp.get("auto") !== "0",
+      step: parseFloat(qp.get("step")) || 1.0,
+      targetStep: parseFloat(qp.get("step")) || 1.0,
+      time: parseFloat(qp.get("t")) || 0,
+      rotorAngle: 0,
+      x: W * 0.5,
+      y: H * 0.54,
+      vx: 0,
+      vy: 0,
+      angle: ((parseFloat(qp.get("angle")) || 225) * Math.PI) / 180,
+      turretAngle: 2.2,
+      pitch: 0,
+      roll: 0,
+      animFrame: 0,
+      fireCd: 0,
+      mouseX: 0,
+      mouseY: 0,
+      shake: 0,
+    };
+
+    const keys = {};
+    const particles = [];
+    const projectiles = [];
+    const decals = [];
+
+    const modeInfo = {
+      props: {
+        asset: chest,
+        title: "道具展台（冰淇淋车 / 8帧开盖宝箱 / 6帧跳动篝火 / 发光魔药 / 石中附魔圣剑）",
+        hint: "5 件全靠纯 2D PNG 切片 + 亚层双倍密实堆叠渲染 · 点击画布切换「同台展柜 / 单件特写」· 点橙色按钮一键炸成 2D 纸片！",
+      },
+      heli: {
+        asset: heli,
+        title: "武装直升机（机身 30 层 + 独立四叶主旋翼 PNG）",
+        hint: "WASD 控制飞行（加速低头俯冲、转弯压坡度侧倾）· 空格/点击发射尾烟导弹 · 旋翼气流吹弯 4,200 根 2D 草叶",
+      },
+      mech: {
+        asset: mechLegs,
+        title: "重装双足步行机甲（8 帧机械腿 PNG + 独立追踪双联等离子炮塔）",
+        hint: "WASD 迈步步行 · 移动鼠标让上半身 360° 独立瞄准 · 空格/点击发射双管等离子激光炮！",
+      },
+      ship: {
+        asset: ship,
+        title: "像素双桅海盗帆船（48 层 PNG + 动态海浪摇摆 + 侧舷齐射）",
+        hint: "WASD 驾船破浪（船身随浪花真实前后俯仰与左右摇晃）· 空格/点击双侧火炮齐射炸起水花！",
+      },
+      train: {
+        asset: train,
+        title: "像素蒸汽小火车沙盘（车头 + 两节客车厢过弯联动 + 蒸汽白烟）",
+        hint: "三节车厢沿纯 2D 枕木铁轨顺弯道首尾联动行驶，烟囱突突冒白烟，点拆穿可把整列火车展开成纸片！",
+      },
+      car: {
+        asset: car,
+        title: "复古像素超跑（26 层 PNG + 漂移侧倾 + 黑色胎印与氮气）",
+        hint: "W/S 油门刹车 · A/D 漂移甩尾（车身外倾 + 持久化胎印 + 白色胎烟 + 蓝色氮气尾焰）",
+      },
+      tower: {
+        asset: tower,
+        title: "3D 网格 .obj 一键体素切片（44 层 PNG，零 Blender）",
+        hint: "由标准 Wavefront .obj 3D 模型经 bake_stack.mjs 529ms 自动体素化生成，支持 360° 旋转与剥洋葱展开",
+      },
+    };
+
+    function setMode(m) {
+      state.mode = m;
+      state.x = W * 0.5; state.y = H * 0.54;
+      state.vx = 0; state.vy = 0;
+      state.pitch = 0; state.roll = 0;
+      particles.length = 0; projectiles.length = 0; decals.length = 0;
+      document.querySelectorAll("button[data-m]").forEach(b => b.classList.toggle("active", b.dataset.m === m));
+      const cfg = modeInfo[m] || modeInfo.heli;
+      document.getElementById("hint").textContent = cfg.hint;
+      document.getElementById("stripImg").src = `./dist/${cfg.asset.meta.name}/${cfg.asset.meta.directions?.image || cfg.asset.meta.stripImage}`;
+      document.getElementById("info").innerHTML =
+        `<strong>${cfg.title}</strong>${cfg.asset.meta.stripImage} · ${cfg.asset.meta.sliceWidth}×${cfg.asset.meta.sliceHeight} × ${cfg.asset.meta.layers}层` +
+        (cfg.asset.meta.frames > 1 ? ` × ${cfg.asset.meta.frames}动作帧` : "");
+    }
+
+    document.querySelectorAll("button[data-m]").forEach(b => b.addEventListener("click", () => setMode(b.dataset.m)));
+    document.getElementById("revealBtn").addEventListener("click", () => {
+      state.targetStep = state.targetStep > 2 ? 1.0 : 3.6;
+    });
+    const autoBtn = document.getElementById("autoBtn");
+    const syncAutoBtn = () => {
+      autoBtn.classList.toggle("active", state.autoPilot);
+      autoBtn.textContent = `演示巡航：${state.autoPilot ? "开" : "关"}`;
+    };
+    autoBtn.addEventListener("click", () => { state.autoPilot = !state.autoPilot; syncAutoBtn(); });
+    syncAutoBtn();
+
+    function triggerAction() {
+      if (state.mode === "props") {
+        const order = ["all", "van", "chest", "sword", "campfire", "potion"];
+        state.propFocus = order[(order.indexOf(state.propFocus) + 1) % order.length];
+        const assetMap = { all: chest, van, chest, sword, campfire, potion };
+        const a = assetMap[state.propFocus];
+        document.getElementById("stripImg").src = `./dist/${a.meta.name}/${a.meta.directions?.image || a.meta.stripImage}`;
+        document.getElementById("info").innerHTML =
+          `<strong>${state.propFocus === "all" ? modeInfo.props.title : `道具特写：${a.meta.name}`}</strong>` +
+          `${a.meta.stripImage} · ${a.meta.sliceWidth}×${a.meta.sliceHeight} × ${a.meta.layers}层` +
+          (a.meta.frames > 1 ? ` × ${a.meta.frames}动作帧` : "");
+        return;
+      }
+      if (state.fireCd > 0) return;
+      if (state.mode === "heli") {
+        state.fireCd = 0.24;
+        const fx = Math.sin(state.angle), fy = -Math.cos(state.angle);
+        const rx = Math.cos(state.angle), ry = Math.sin(state.angle);
+        const side = Math.random() > 0.5 ? 1 : -1;
+        state.pitch -= 0.08;
+        projectiles.push({
+          kind: "missile",
+          x: state.x + fx * 28 + rx * side * 26,
+          y: state.y + fy * 28 * 0.56 + ry * side * 26 * 0.56 - 26,
+          vx: fx * 9.5 + state.vx * 0.35, vy: fy * 9.5 * 0.56 + state.vy * 0.35, life: 0.72,
+        });
+      } else if (state.mode === "mech") {
+        state.fireCd = 0.22;
+        state.shake = 5;
+        state.pitch -= 0.1;
+        const a = state.turretAngle;
+        const fx = Math.sin(a), fy = -Math.cos(a);
+        const rx = Math.cos(a), ry = Math.sin(a);
+        for (const side of [-1, 1]) {
+          projectiles.push({
+            kind: "plasma",
+            x: state.x + fx * 54 + rx * side * 46,
+            y: state.y + fy * 54 * 0.56 + ry * side * 46 * 0.56 - 58,
+            vx: fx * 14, vy: fy * 14 * 0.56, life: 0.45,
+          });
+        }
+      } else if (state.mode === "ship") {
+        state.fireCd = 0.4;
+        state.shake = 4;
+        const rx = Math.cos(state.angle), ry = Math.sin(state.angle);
+        for (const side of [-1, 1]) {
+          for (const off of [-22, 0, 22]) {
+            const fx = Math.sin(state.angle), fy = -Math.cos(state.angle);
+            projectiles.push({
+              kind: "cannon",
+              x: state.x + rx * side * 34 + fx * off,
+              y: state.y + ry * side * 34 * 0.56 + fy * off * 0.56 - 18,
+              vx: rx * side * 7.2, vy: ry * side * 7.2 * 0.56 - 1.5, vz: 0.09, life: 0.65,
+            });
+          }
+        }
+      }
+    }
+
+    window.addEventListener("keydown", e => {
+      const k = e.key.toLowerCase();
+      keys[k] = true;
+      if (["w", "a", "s", "d", "arrowup", "arrowdown", "arrowleft", "arrowright"].includes(k)) {
+        state.autoPilot = false; syncAutoBtn();
+      }
+      if (e.code === "Space") { e.preventDefault(); triggerAction(); }
+    });
+    window.addEventListener("keyup", e => { keys[e.key.toLowerCase()] = false; });
+    window.addEventListener("pointermove", e => { state.mouseX = e.clientX; state.mouseY = e.clientY; });
+    canvas.addEventListener("pointerdown", () => triggerAction());
+
+    setMode(state.mode);
+
+    function drawStudioBg() {
+      const g = ctx.createRadialGradient(W/2, H/2, 30, W/2, H/2, Math.max(W, H) * 0.7);
+      g.addColorStop(0, "#232d3a"); g.addColorStop(1, "#0d1117");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = "rgba(255,255,255,0.045)";
+      for (let x = 0; x < W; x += 32) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 0; y < H; y += 32) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    }
+
+    function drawOceanBg(time) {
+      const g = ctx.createRadialGradient(W/2, H*0.52, 40, W/2, H*0.52, Math.max(W, H) * 0.75);
+      g.addColorStop(0, "#154f73"); g.addColorStop(0.6, "#0d3552"); g.addColorStop(1, "#071e31");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      // 纯 2D 动态像素浪花纹理
+      for (let row = 0; row < H; row += 22) {
+        const waveShift = Math.sin(time * 2.1 + row * 0.08) * 18;
+        ctx.fillStyle = row % 44 === 0 ? "rgba(130, 215, 255, 0.14)" : "rgba(90, 185, 235, 0.09)";
+        for (let col = ((row * 17) % 90) - 90; col < W + 90; col += 88) {
+          const wx = (col + waveShift + time * 16) % (W + 120) - 60;
+          ctx.fillRect(wx | 0, row, 28, 3);
+          ctx.fillRect((wx + 6) | 0, row + 3, 14, 2);
+        }
+      }
+      // 持久化白色船尾航迹波
+      for (let i = decals.length - 1; i >= 0; i--) {
+        const d = decals[i];
+        d.life -= 0.012;
+        d.r += 0.32;
+        if (d.life <= 0) { decals.splice(i, 1); continue; }
+        ctx.save();
+        ctx.strokeStyle = `rgba(215, 245, 255, ${d.life * 0.55})`;
+        ctx.lineWidth = 3;
+        ctx.translate(d.x, d.y);
+        ctx.scale(1, 0.56);
+        ctx.beginPath(); ctx.arc(0, 0, d.r, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    function drawTrackAndGrass(rx, ry) {
+      const grad = ctx.createRadialGradient(W/2, H/2, 40, W/2, H/2, Math.max(W, H) * 0.72);
+      grad.addColorStop(0, "#24442b"); grad.addColorStop(0.65, "#162d1e"); grad.addColorStop(1, "#0b1611");
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+      // 碎石路基 + 枕木 + 双股像素铁轨（纯 2D）
+      const cx = W * 0.5, cy = H * 0.53;
+      ctx.save();
+      ctx.strokeStyle = "#3a3630"; ctx.lineWidth = 54;
+      ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
+
+      const tieCount = 64;
+      for (let i = 0; i < tieCount; i++) {
+        const a = (i / tieCount) * Math.PI * 2;
+        const tx = cx + Math.cos(a) * rx;
+        const ty = cy + Math.sin(a) * ry;
+        const nx = -Math.sin(a) * rx, ny = Math.cos(a) * ry;
+        const len = Math.hypot(nx, ny) || 1;
+        const px = -ny / len, py = nx / len;
+        ctx.strokeStyle = "#5c3b28"; ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(tx - px * 22, ty - py * 22);
+        ctx.lineTo(tx + px * 22, ty + py * 22);
+        ctx.stroke();
+      }
+
+      ctx.strokeStyle = "#95a3b0"; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.ellipse(cx, cy, rx - 13, ry - 9, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(cx, cy, rx + 13, ry + 9, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    }
+
+    function tick() {
+      const dt = 1 / 60;
+      state.time += dt;
+      state.step += (state.targetStep - state.step) * 0.12;
+      if (state.fireCd > 0) state.fireCd -= dt;
+      if (state.shake > 0) state.shake *= 0.84;
+      state.rotorAngle += 0.34;
+      const tilt = 0.56;
+
+      ctx.save();
+      if (state.shake > 0.4) {
+        ctx.translate((Math.random() - 0.5) * state.shake, (Math.random() - 0.5) * state.shake);
+      }
+
+      if (state.mode === "heli") {
+        let targetPitch = 0, targetRoll = 0;
+        if (state.autoPilot) {
+          const t = state.time * 0.85;
+          const nx = W * 0.5 + Math.sin(t) * Math.min(260, W * 0.24);
+          const ny = H * 0.52 + Math.sin(t * 2) * Math.min(130, H * 0.20) * 0.6;
+          const dx = nx - state.x, dy = ny - state.y;
+          state.vx = dx; state.vy = dy; state.x = nx; state.y = ny;
+          if (Math.hypot(dx, dy) > 0.2) {
+            const wantA = Math.atan2(dy / tilt, dx) + Math.PI / 2;
+            const diff = Math.atan2(Math.sin(wantA - state.angle), Math.cos(wantA - state.angle));
+            state.angle += diff * 0.16;
+            targetPitch = Math.min(0.24, Math.hypot(dx, dy) * 0.055);
+            targetRoll = Math.max(-0.28, Math.min(0.28, diff * 1.4));
+          }
+          if (Math.sin(state.time * 2.8) > 0.88 && state.step < 2) triggerAction();
+        } else {
+          const ax = (keys.d || keys.arrowright ? 1 : 0) - (keys.a || keys.arrowleft ? 1 : 0);
+          const ay = (keys.s || keys.arrowdown ? 1 : 0) - (keys.w || keys.arrowup ? 1 : 0);
+          state.vx = state.vx * 0.88 + ax * 0.9; state.vy = state.vy * 0.88 + ay * 0.7;
+          state.x = Math.max(80, Math.min(W - 80, state.x + state.vx));
+          state.y = Math.max(100, Math.min(H - 110, state.y + state.vy));
+          const spd = Math.hypot(state.vx, state.vy);
+          if (spd > 0.25) {
+            const wantA = Math.atan2(state.vy / tilt, state.vx) + Math.PI / 2;
+            const diff = Math.atan2(Math.sin(wantA - state.angle), Math.cos(wantA - state.angle));
+            state.angle += diff * 0.16;
+            targetPitch = Math.min(0.26, spd * 0.045);
+            targetRoll = Math.max(-0.30, Math.min(0.30, diff * 1.2));
+          }
+        }
+        state.pitch += (targetPitch - state.pitch) * 0.14;
+        state.roll += (targetRoll - state.roll) * 0.14;
+
+        const grad = ctx.createRadialGradient(W/2, H/2, 40, W/2, H/2, Math.max(W, H) * 0.72);
+        grad.addColorStop(0, "#23432a"); grad.addColorStop(0.6, "#162d1e"); grad.addColorStop(1, "#0b1611");
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+        grass.render(ctx, state.time, { x: state.x, y: state.y + 12, radius: 225, strength: 1.25 });
+        drawSpriteStack(ctx, shrine, { x: W * 0.24, y: H * 0.56, angle: 0.45, scale: 3.6, tilt, layerStep: state.step });
+        drawSpriteStack(ctx, tower, { x: W * 0.78, y: H * 0.56, angle: state.time * 0.4, scale: 3.7, tilt, layerStep: state.step });
+
+        drawRiggedStack(ctx, heli, [
+          { asset: heliRotor, dx: 0, dy: -10, z: 26, worldAngle: state.rotorAngle, blurRingRadius: 24 },
+        ], {
+          x: state.x, y: state.y, angle: state.angle, scale: 4.3, tilt,
+          layerStep: state.step, hoverOffset: 38 + Math.sin(state.time * 3.2) * 5, pitch: state.pitch, roll: state.roll,
+        });
+
+      } else if (state.mode === "mech") {
+        // 双足步行机甲：8 帧机械腿 + 鼠标独立追踪重装炮塔 + 双联等离子炮！
+        let moving = false;
+        if (state.autoPilot) {
+          const t = state.time * 0.7;
+          const nx = W * 0.5 + Math.cos(t) * Math.min(210, W * 0.20);
+          const ny = H * 0.55 + Math.sin(t) * Math.min(100, H * 0.16);
+          const dx = nx - state.x, dy = ny - state.y;
+          state.x = nx; state.y = ny;
+          state.angle = Math.atan2(dy / tilt, dx) + Math.PI / 2;
+          moving = true;
+          const aimA = state.angle + Math.sin(state.time * 1.9) * 0.85;
+          state.turretAngle += Math.atan2(Math.sin(aimA - state.turretAngle), Math.cos(aimA - state.turretAngle)) * 0.14;
+          if (Math.sin(state.time * 3.1) > 0.86 && state.step < 2) triggerAction();
+        } else {
+          const ax = (keys.d || keys.arrowright ? 1 : 0) - (keys.a || keys.arrowleft ? 1 : 0);
+          const ay = (keys.s || keys.arrowdown ? 1 : 0) - (keys.w || keys.arrowup ? 1 : 0);
+          if (ax !== 0 || ay !== 0) {
+            state.x = Math.max(90, Math.min(W - 90, state.x + ax * 2.8));
+            state.y = Math.max(110, Math.min(H - 110, state.y + ay * 1.9));
+            const wantA = Math.atan2(ay / tilt, ax) + Math.PI / 2;
+            state.angle += Math.atan2(Math.sin(wantA - state.angle), Math.cos(wantA - state.angle)) * 0.18;
+            moving = true;
+          }
+          if (state.mouseX > 0) {
+            const wantT = Math.atan2((state.mouseY - state.y) / tilt, state.mouseX - state.x) + Math.PI / 2;
+            state.turretAngle += Math.atan2(Math.sin(wantT - state.turretAngle), Math.cos(wantT - state.turretAngle)) * 0.2;
+          }
+        }
+        if (moving) {
+          state.animFrame += dt * 10;
+          state.roll = Math.sin(state.animFrame * Math.PI * 0.25) * 0.08;
+        }
+        state.pitch *= 0.86;
+
+        drawStudioBg();
+        // 工业装甲地面网格圆环
+        ctx.save();
+        ctx.strokeStyle = "rgba(76, 240, 255, 0.14)"; ctx.lineWidth = 2;
+        ctx.translate(W/2, H*0.55); ctx.scale(1, tilt);
+        ctx.beginPath(); ctx.arc(0, 0, 230, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+
+        drawRiggedStack(ctx, mechLegs, [
+          { asset: mechTorso, dx: 0, dy: 0, z: 18, worldAngle: state.turretAngle },
+        ], {
+          x: state.x, y: state.y, angle: state.angle, scale: 4.3, tilt,
+          layerStep: state.step, frame: Math.floor(state.animFrame), pitch: state.pitch, roll: state.roll,
+        });
+
+      } else if (state.mode === "ship") {
+        // 像素海盗帆船：动态海浪 + 随浪真实摇摆 + 白色 V 形航迹波 + 双侧齐射！
+        if (state.autoPilot) {
+          const t = state.time * 0.62;
+          const nx = W * 0.5 + Math.cos(t) * Math.min(250, W * 0.24);
+          const ny = H * 0.54 + Math.sin(t) * Math.min(120, H * 0.18);
+          const dx = nx - state.x, dy = ny - state.y;
+          state.x = nx; state.y = ny;
+          state.angle = Math.atan2(dy / tilt, dx) + Math.PI / 2;
+          if (Math.sin(state.time * 2.2) > 0.9 && state.step < 2) triggerAction();
+        } else {
+          const steer = (keys.d || keys.arrowright ? 1 : 0) - (keys.a || keys.arrowleft ? 1 : 0);
+          const gas = (keys.w || keys.arrowup ? 1 : 0) - (keys.s || keys.arrowdown ? 0.4 : 0);
+          state.angle += steer * 0.04;
+          const fx = Math.sin(state.angle), fy = -Math.cos(state.angle);
+          state.vx = state.vx * 0.94 + fx * gas * 0.4; state.vy = state.vy * 0.94 + fy * gas * 0.25;
+          state.x = (state.x + state.vx + W) % W;
+          state.y = Math.max(100, Math.min(H - 110, state.y + state.vy));
+        }
+        // 船尾 V 形航迹水花
+        if (Math.random() < 0.45 && state.step < 2) {
+          const fx = Math.sin(state.angle), fy = -Math.cos(state.angle);
+          decals.push({ x: state.x - fx * 62, y: state.y - fy * 62 * tilt, r: 8, life: 1.0 });
+        }
+        drawOceanBg(state.time);
+        const wavePitch = Math.sin(state.time * 2.6) * 0.08;
+        const waveRoll = Math.cos(state.time * 2.1) * 0.12;
+        const bob = Math.sin(state.time * 2.6) * 5;
+        drawSpriteStack(ctx, ship, {
+          x: state.x, y: state.y, angle: state.angle, scale: 4.0, tilt,
+          layerStep: state.step, hoverOffset: bob, pitch: wavePitch, roll: waveRoll,
+          shadowAlpha: 0.26,
+        });
+
+      } else if (state.mode === "train") {
+        // 蒸汽小火车沙盘：车头 + 2 节客车厢顺弯道首尾联动 + 烟囱冒白烟！
+        const rx = Math.min(340, W * 0.30), ry = Math.min(185, H * 0.26);
+        const cx = W * 0.5, cy = H * 0.53;
+        drawTrackAndGrass(rx, ry);
+
+        const speed = 0.58;
+        const baseT = state.time * speed;
+        const carConfigs = [
+          { asset: train, lag: 0.0, isHead: true },
+          { asset: trainCar, lag: 0.44, isHead: false },
+          { asset: trainCar, lag: 0.85, isHead: false },
+        ];
+
+        const drawList = [
+          { kind: "static", asset: shrine, x: cx - 105, y: cy - 10, angle: 0.42, scale: 3.3 },
+          { kind: "static", asset: tower, x: cx + 120, y: cy + 8, angle: state.time * 0.4, scale: 3.4 },
+        ];
+
+        for (const c of carConfigs) {
+          const t = baseT - c.lag;
+          const tx = cx + Math.cos(t) * rx;
+          const ty = cy + Math.sin(t) * ry;
+          const dx = -Math.sin(t) * rx, dy = Math.cos(t) * ry;
+          const ang = Math.atan2(dy / tilt, dx) + Math.PI / 2;
+          drawList.push({ kind: "car", asset: c.asset, x: tx, y: ty, angle: ang, scale: 3.8, isHead: c.isHead });
+          if (c.isHead && Math.random() < 0.55 && state.step < 2) {
+            const fx = Math.sin(ang), fy = -Math.cos(ang);
+            particles.push({
+              x: tx + fx * 30 + (Math.random() - 0.5) * 6,
+              y: ty + fy * 30 * tilt - 88,
+              vx: -fx * 0.6 + (Math.random() - 0.5) * 0.9,
+              vy: -1.4 - Math.random() * 0.8,
+              life: 0.95, color: "#eef4fa", size: 8 + Math.random() * 5,
+            });
+          }
+        }
+        // 按 Y 深度排序，保证铁轨前后的阁楼和车厢自然遮挡
+        drawList.sort((a, b) => a.y - b.y);
+        for (const item of drawList) {
+          drawSpriteStack(ctx, item.asset, {
+            x: item.x, y: item.y, angle: item.angle, scale: item.scale, tilt, layerStep: state.step,
+          });
+        }
+
+      } else if (state.mode === "car") {
+        let slip = 0;
+        if (state.autoPilot) {
+          const t = state.time * 1.15;
+          const nx = W * 0.5 + Math.cos(t) * W * 0.30, ny = H * 0.52 + Math.sin(t) * H * 0.26;
+          const dx = nx - state.x, dy = ny - state.y;
+          state.x = nx; state.y = ny;
+          state.angle = Math.atan2(dy / tilt, dx) + Math.PI / 2 + 0.42;
+          slip = 1.0;
+          state.roll += (-0.22 - state.roll) * 0.15; state.pitch += (-0.06 - state.pitch) * 0.15;
+        } else {
+          const steer = (keys.d || keys.arrowright ? 1 : 0) - (keys.a || keys.arrowleft ? 1 : 0);
+          const gas = (keys.w || keys.arrowup ? 1 : 0) - (keys.s || keys.arrowdown ? 0.6 : 0);
+          state.angle += steer * 0.065;
+          const fx = Math.sin(state.angle), fy = -Math.cos(state.angle);
+          state.vx = state.vx * 0.92 + fx * gas * 0.85; state.vy = state.vy * 0.92 + fy * gas * 0.55;
+          state.x = (state.x + state.vx + W) % W;
+          state.y = Math.max(95, Math.min(H - 110, state.y + state.vy));
+          slip = Math.abs(steer) * Math.min(1, Math.hypot(state.vx, state.vy) * 0.25);
+          state.roll += (-steer * 0.24 - state.roll) * 0.16; state.pitch += (-gas * 0.12 - state.pitch) * 0.16;
+        }
+        const fx = Math.sin(state.angle), fy = -Math.cos(state.angle);
+        const rx = Math.cos(state.angle), ry = Math.sin(state.angle);
+        if (slip > 0.25 && state.step < 2) {
+          for (const side of [-1, 1]) {
+            const wx = state.x - fx * 38 + rx * side * 22, wy = state.y - fy * 38 * tilt + ry * side * 22 * tilt;
+            decals.push({ x: wx, y: wy, life: 1.0 });
+            if (Math.random() < 0.55) particles.push({ x: wx, y: wy, vx: -fx*1.4, vy: -0.8, life: 0.6, color: "#dce4ee", size: 6 });
+          }
+        }
+        if (Math.random() < 0.7 && state.step < 2) {
+          particles.push({ x: state.x - fx * 54, y: state.y - fy * 54 * tilt - 14, vx: -fx * 3.5, vy: -fy * 3.5 * tilt, life: 0.3, color: "#5ce8ff", size: 6 });
+        }
+
+        ctx.fillStyle = "#1d2228"; ctx.fillRect(0, 0, W, H);
+        ctx.save();
+        ctx.strokeStyle = "rgba(255,255,255,0.08)"; ctx.lineWidth = 110;
+        ctx.beginPath(); ctx.ellipse(W/2, H*0.52, W*0.30, H*0.26, 0, 0, Math.PI*2); ctx.stroke();
+        ctx.strokeStyle = "rgba(255,210,90,0.28)"; ctx.lineWidth = 3; ctx.setLineDash([18,16]);
+        ctx.beginPath(); ctx.ellipse(W/2, H*0.52, W*0.30, H*0.26, 0, 0, Math.PI*2); ctx.stroke();
+        ctx.restore();
+        for (let i = decals.length - 1; i >= 0; i--) {
+          decals[i].life -= 0.004;
+          if (decals[i].life <= 0) { decals.splice(i, 1); continue; }
+          ctx.fillStyle = `rgba(10,12,16,${decals[i].life * 0.65})`;
+          ctx.fillRect(decals[i].x - 3, decals[i].y - 2, 6, 4);
+        }
+        drawSpriteStack(ctx, car, { x: state.x, y: state.y, angle: state.angle, scale: 4.5, tilt, layerStep: state.step, pitch: state.pitch, roll: state.roll });
+
+      } else if (state.mode === "props") {
+        // 💎 RPG 像素道具展台（4 件核心道具同台 / 点击切换单件超大特写）
+        drawStudioBg();
+        if (state.autoPilot) state.angle += 0.012;
+
+        const propList = [
+          { id: "van", asset: van, label: "冰淇淋车 · 50层", dx: 0, dy: 28, glow: "rgba(255,159,184,0.22)", frame: 0, hover: 0, pCol: "#ffd0dd" },
+          { id: "chest", asset: chest, label: "黄金宝箱 · 8帧开盖", dx: -380, dy: 28, glow: "rgba(255,205,70,0.22)", frame: Math.floor(state.time * 5.5) % 8, hover: 0, pCol: "#ffe57f" },
+          { id: "sword", asset: sword, label: "石中附魔圣剑 · 48层", dx: -190, dy: -16, glow: "rgba(76,240,255,0.20)", frame: 0, hover: 0, pCol: "#66f5ff" },
+          { id: "campfire", asset: campfire, label: "立体篝火 · 6帧跳焰", dx: 190, dy: -16, glow: "rgba(255,120,40,0.26)", frame: Math.floor(state.time * 10) % 6, hover: 0, pCol: "#ff9b3d" },
+          { id: "potion", asset: potion, label: "生命魔药瓶 · 38层", dx: 380, dy: 28, glow: "rgba(255,50,90,0.22)", frame: 0, hover: 10 + Math.sin(state.time * 3.0) * 6, pCol: "#ff5c7c" },
+        ];
+
+        const drawPedestal = (px, py, r, glowCol) => {
+          const rg = ctx.createRadialGradient(px, py - 10, 6, px, py - 10, r * 1.45);
+          rg.addColorStop(0, glowCol); rg.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = rg; ctx.fillRect(px - r * 1.5, py - r * 1.5, r * 3, r * 3);
+
+          ctx.save();
+          ctx.translate(px, py + 8);
+          ctx.scale(1, tilt);
+          ctx.fillStyle = "#19202a";
+          ctx.strokeStyle = "rgba(255,255,255,0.14)";
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.strokeStyle = "rgba(255,255,255,0.06)";
+          ctx.beginPath(); ctx.arc(0, 0, r * 0.72, 0, Math.PI * 2); ctx.stroke();
+          ctx.restore();
+        };
+
+        if (state.propFocus === "all") {
+          const scaleK = Math.min(1.0, W / 960);
+          for (const p of [...propList].sort((a, b) => a.dy - b.dy)) {
+            const px = W * 0.5 + p.dx * scaleK;
+            const py = H * 0.56 + p.dy * scaleK;
+            drawPedestal(px, py, 86 * scaleK, p.glow);
+
+            const rawH = p.asset.meta.layers * 3.9 * scaleK * state.step * Math.sqrt(1 - tilt * tilt);
+            const fit = rawH > H * 0.48 ? (H * 0.48) / rawH : 1;
+            const s = 3.9 * scaleK * Math.max(0.55, fit);
+            const shiftY = Math.max(0, (p.asset.meta.layers * s * state.step * Math.sqrt(1 - tilt * tilt) - p.asset.meta.layers * 3.9 * scaleK * Math.sqrt(1 - tilt * tilt)) * 0.45);
+
+            drawSpriteStack(ctx, p.asset, {
+              x: px, y: py + shiftY, angle: state.angle + (p.id === "chest" ? 0.25 : 0),
+              scale: s, tilt, layerStep: state.step, frame: p.frame, hoverOffset: p.hover * fit,
+            });
+
+            // 魔法微粒与火星上升
+            if (Math.random() < 0.22 && state.step < 2) {
+              particles.push({
+                x: px + (Math.random() - 0.5) * 44,
+                y: py - 35 - Math.random() * 45,
+                vx: (Math.random() - 0.5) * 0.4, vy: -0.9 - Math.random() * 0.7,
+                life: 0.75, color: p.pCol, size: 4,
+              });
+            }
+
+            ctx.save();
+            ctx.font = '600 12px -apple-system, "PingFang SC", sans-serif';
+            ctx.textAlign = "center";
+            ctx.fillStyle = "rgba(226, 234, 245, 0.85)";
+            ctx.fillText(p.label, px, py + 76 * scaleK);
+            ctx.restore();
+          }
+        } else {
+          const p = propList.find(it => it.id === state.propFocus) || propList[0];
+          const px = W * 0.5, py = H * 0.57;
+          drawPedestal(px, py, 140, p.glow);
+          const baseS = 6.2;
+          const rawH = p.asset.meta.layers * baseS * state.step * Math.sqrt(1 - tilt * tilt);
+          const fit = rawH > H * 0.56 ? (H * 0.56) / rawH : 1;
+          const s = baseS * Math.max(0.5, fit);
+          const shiftY = Math.max(0, (p.asset.meta.layers * s * state.step * Math.sqrt(1 - tilt * tilt) - p.asset.meta.layers * baseS * Math.sqrt(1 - tilt * tilt)) * 0.5);
+          drawSpriteStack(ctx, p.asset, {
+            x: px, y: py + shiftY, angle: state.angle, scale: s, tilt,
+            layerStep: state.step, frame: p.frame, hoverOffset: p.hover * fit,
+          });
+          if (Math.random() < 0.45 && state.step < 2) {
+            particles.push({
+              x: px + (Math.random() - 0.5) * 70, y: py - 50 - Math.random() * 80,
+              vx: (Math.random() - 0.5) * 0.6, vy: -1.2 - Math.random() * 0.9,
+              life: 0.85, color: p.pCol, size: 5,
+            });
+          }
+        }
+
+      } else {
+        drawStudioBg();
+        if (state.autoPilot) state.angle += 0.015;
+        const baseScale = 5.4;
+        const rawH = tower.meta.layers * baseScale * state.step * Math.sqrt(1 - tilt * tilt);
+        const fit = rawH > H * 0.56 ? (H * 0.56) / rawH : 1;
+        const scale = baseScale * Math.max(0.5, fit);
+        const shiftY = Math.max(0, (tower.meta.layers * scale * state.step * Math.sqrt(1 - tilt * tilt) - tower.meta.layers * baseScale * Math.sqrt(1 - tilt * tilt)) * 0.5);
+        drawSpriteStack(ctx, tower, { x: W * 0.5, y: H * 0.54 + shiftY, angle: state.angle, scale, tilt, layerStep: state.step });
+      }
+
+      // 通用抛射物（导弹 / 机甲等离子光束 / 海盗炮弹）
+      for (let i = projectiles.length - 1; i >= 0; i--) {
+        const p = projectiles[i];
+        p.x += p.vx; p.y += p.vy;
+        if (p.vz) p.vy += p.vz;
+        p.life -= dt;
+        if (p.kind === "missile") {
+          particles.push({ x: p.x, y: p.y, vx: (Math.random()-0.5)*0.8, vy: -0.4, life: 0.45, color: "#cbd5e1", size: 5 });
+          ctx.fillStyle = "#ffe58f"; ctx.fillRect((p.x - 3) | 0, (p.y - 3) | 0, 6, 6);
+        } else if (p.kind === "plasma") {
+          ctx.save(); ctx.strokeStyle = "#5ce8ff"; ctx.lineWidth = 4; ctx.shadowColor = "#4df2ff"; ctx.shadowBlur = 10;
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx * 1.4, p.y - p.vy * 1.4); ctx.stroke(); ctx.restore();
+        } else if (p.kind === "cannon") {
+          ctx.fillStyle = "#ffae42"; ctx.fillRect((p.x - 3) | 0, (p.y - 3) | 0, 6, 6);
+        }
+        if (p.life <= 0) {
+          const splash = p.kind === "cannon";
+          for (let k = 0; k < 10; k++) {
+            const a = Math.random() * Math.PI * 2, s = 1.4 + Math.random() * 3.2;
+            particles.push({
+              x: p.x, y: p.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s * 0.6 - (splash ? 1.8 : 0.9),
+              life: 0.6, color: splash ? (k % 2 ? "#e6f9ff" : "#80d8ff") : (p.kind === "plasma" ? "#66f5ff" : (k % 2 ? "#ff7a33" : "#ffe066")), size: 6,
+            });
+          }
+          projectiles.splice(i, 1);
+        }
+      }
+
+      // 通用粒子
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx; p.y += p.vy; p.life -= dt;
+        if (p.life <= 0) { particles.splice(i, 1); continue; }
+        ctx.save(); ctx.globalAlpha = Math.max(0, Math.min(1, p.life * 1.3));
+        ctx.fillStyle = p.color; ctx.fillRect(p.x | 0, p.y | 0, p.size, p.size); ctx.restore();
+      }
+
+      ctx.restore();
+      if (qp.get("static") !== "1") requestAnimationFrame(tick);
+    }
+
+    tick();
+  </script>
+</body>
+</html>

@@ -1,0 +1,725 @@
+{
+  "name": "campfire",
+  "size": [
+    40,
+    40,
+    32
+  ],
+  "defaultScale": 5.2,
+  "defaultHover": 0,
+  "fps": 10,
+  "palette": {
+    "ash": "#2a282c",
+    "ember": "#ff4824",
+    "log": "#6e4228",
+    "logDark": "#4f2d1b",
+    "stoneMid": "#5b6470",
+    "stoneHi": "#7d8896",
+    "fireRed": "#ff4229",
+    "fireOrange": "#ff9b26",
+    "fireCore": "#fff4a8"
+  },
+  "ops": [
+    {
+      "type": "cylinderZ",
+      "cx": 19.5,
+      "cy": 19.5,
+      "z0": 0,
+      "z1": 1,
+      "r": 13.5,
+      "color": "ash"
+    },
+    {
+      "type": "cylinderZ",
+      "cx": 19.5,
+      "cy": 19.5,
+      "z0": 1,
+      "z1": 2,
+      "r": 7.5,
+      "color": "ember",
+      "emissive": true
+    },
+    {
+      "type": "line",
+      "from": [
+        10,
+        10,
+        2
+      ],
+      "to": [
+        27,
+        27,
+        9
+      ],
+      "color": "log",
+      "r": 2.1
+    },
+    {
+      "type": "line",
+      "from": [
+        29,
+        10,
+        2
+      ],
+      "to": [
+        12,
+        27,
+        9
+      ],
+      "color": "logDark",
+      "r": 2.1
+    },
+    {
+      "type": "line",
+      "from": [
+        19.5,
+        8,
+        2
+      ],
+      "to": [
+        19.5,
+        29,
+        8
+      ],
+      "color": "log",
+      "r": 1.9
+    },
+    {
+      "type": "line",
+      "from": [
+        8,
+        19.5,
+        2
+      ],
+      "to": [
+        30,
+        19.5,
+        7
+      ],
+      "color": "logDark",
+      "r": 1.9
+    },
+    {
+      "type": "ellipsoid",
+      "center": [
+        32.3,
+        19.5,
+        3
+      ],
+      "radius": [
+        2.8,
+        2.5,
+        2.4
+      ],
+      "color": "stoneMid"
+    },
+    {
+      "type": "ellipsoid",
+      "center": [
+        29.9,
+        27,
+        3
+      ],
+      "radius": [
+        2.8,
+        2.5,
+        3
+      ],
+      "color": "stoneHi"
+    },
+    {
+      "type": "ellipsoid",
+      "center": [
+        23.5,
+        31.7,
+        3
+      ],
+      "radius": [
+        2.8,
+        2.5,
+        2.4
+      ],
+      "color": "stoneMid"
+    },
+    {
+      "type": "ellipsoid",
+      "center": [
+        15.5,
+        31.7,
+        3
+      ],
+      "radius": [
+        2.8,
+        2.5,
+        3
+      ],
+      "color": "stoneHi"
+    },
+    {
+      "type": "ellipsoid",
+      "center": [
+        9.1,
+        27,
+        3
+      ],
+      "radius": [
+        2.8,
+        2.5,
+        2.4
+      ],
+      "color": "stoneMid"
+    },
+    {
+      "type": "ellipsoid",
+      "center": [
+        6.7,
+        19.5,
+        3
+      ],
+      "radius": [
+        2.8,
+        2.5,
+        3
+      ],
+      "color": "stoneHi"
+    },
+    {
+      "type": "ellipsoid",
+      "center": [
+        9.1,
+        12,
+        3
+      ],
+      "radius": [
+        2.8,
+        2.5,
+        2.4
+      ],
+      "color": "stoneMid"
+    },
+    {
+      "type": "ellipsoid",
+      "center": [
+        15.5,
+        7.3,
+        3
+      ],
+      "radius": [
+        2.8,
+        2.5,
+        3
+      ],
+      "color": "stoneHi"
+    },
+    {
+      "type": "ellipsoid",
+      "center": [
+        23.5,
+        7.3,
+        3
+      ],
+      "radius": [
+        2.8,
+        2.5,
+        2.4
+      ],
+      "color": "stoneMid"
+    },
+    {
+      "type": "ellipsoid",
+      "center": [
+        29.9,
+        12,
+        3
+      ],
+      "radius": [
+        2.8,
+        2.5,
+        3
+      ],
+      "color": "stoneHi"
+    }
+  ],
+  "frames": [
+    [
+      {
+        "type": "cone",
+        "cx": 20.6,
+        "cy": 19.5,
+        "z0": 4,
+        "z1": 20,
+        "r0": 6.2,
+        "r1": 0.8,
+        "color": "fireRed",
+        "emissive": true
+      },
+      {
+        "type": "cone",
+        "cx": 18.2,
+        "cy": 21.7,
+        "z0": 5,
+        "z1": 16,
+        "r0": 4.2,
+        "r1": 0.6,
+        "color": "fireOrange",
+        "emissive": true
+      },
+      {
+        "type": "cone",
+        "cx": 18.7,
+        "cy": 19.5,
+        "z0": 4,
+        "z1": 15,
+        "r0": 4.4,
+        "r1": 0.6,
+        "color": "fireOrange",
+        "emissive": true
+      },
+      {
+        "type": "ellipsoid",
+        "center": [
+          19.5,
+          19.5,
+          8
+        ],
+        "radius": [
+          3.2,
+          3.2,
+          3.8
+        ],
+        "color": "fireCore",
+        "emissive": true
+      },
+      {
+        "type": "box",
+        "from": [
+          19.5,
+          21.9,
+          22
+        ],
+        "to": [
+          20.5,
+          22.9,
+          23
+        ],
+        "color": "fireCore",
+        "emissive": true
+      },
+      {
+        "type": "box",
+        "from": [
+          19.5,
+          17.1,
+          24
+        ],
+        "to": [
+          19.5,
+          17.1,
+          25
+        ],
+        "color": "fireOrange",
+        "emissive": true
+      }
+    ],
+    [
+      {
+        "type": "cone",
+        "cx": 20.1,
+        "cy": 20.4,
+        "z0": 4,
+        "z1": 22.2,
+        "r0": 6.2,
+        "r1": 0.8,
+        "color": "fireRed",
+        "emissive": true
+      },
+      {
+        "type": "cone",
+        "cx": 17,
+        "cy": 19.5,
+        "z0": 5,
+        "z1": 14.7,
+        "r0": 4.2,
+        "r1": 0.6,
+        "color": "fireOrange",
+        "emissive": true
+      },
+      {
+        "type": "cone",
+        "cx": 19.1,
+        "cy": 18.8,
+        "z0": 4,
+        "z1": 16.8,
+        "r0": 4.4,
+        "r1": 0.6,
+        "color": "fireOrange",
+        "emissive": true
+      },
+      {
+        "type": "ellipsoid",
+        "center": [
+          19.5,
+          19.5,
+          8
+        ],
+        "radius": [
+          3.2,
+          3.2,
+          3.8
+        ],
+        "color": "fireCore",
+        "emissive": true
+      },
+      {
+        "type": "box",
+        "from": [
+          22.1,
+          20.7,
+          25
+        ],
+        "to": [
+          23.1,
+          21.7,
+          26
+        ],
+        "color": "fireCore",
+        "emissive": true
+      },
+      {
+        "type": "box",
+        "from": [
+          16.9,
+          18.3,
+          18
+        ],
+        "to": [
+          16.9,
+          18.3,
+          19
+        ],
+        "color": "fireOrange",
+        "emissive": true
+      }
+    ],
+    [
+      {
+        "type": "cone",
+        "cx": 19,
+        "cy": 20.4,
+        "z0": 4,
+        "z1": 17.8,
+        "r0": 6.2,
+        "r1": 0.8,
+        "color": "fireRed",
+        "emissive": true
+      },
+      {
+        "type": "cone",
+        "cx": 18.3,
+        "cy": 17.3,
+        "z0": 5,
+        "z1": 17.3,
+        "r0": 4.2,
+        "r1": 0.6,
+        "color": "fireOrange",
+        "emissive": true
+      },
+      {
+        "type": "cone",
+        "cx": 19.9,
+        "cy": 18.8,
+        "z0": 4,
+        "z1": 13.2,
+        "r0": 4.4,
+        "r1": 0.6,
+        "color": "fireOrange",
+        "emissive": true
+      },
+      {
+        "type": "ellipsoid",
+        "center": [
+          19.5,
+          19.5,
+          8
+        ],
+        "radius": [
+          3.2,
+          3.2,
+          3.8
+        ],
+        "color": "fireCore",
+        "emissive": true
+      },
+      {
+        "type": "box",
+        "from": [
+          22.1,
+          18.3,
+          28
+        ],
+        "to": [
+          23.1,
+          19.3,
+          29
+        ],
+        "color": "fireCore",
+        "emissive": true
+      },
+      {
+        "type": "box",
+        "from": [
+          16.9,
+          20.7,
+          21
+        ],
+        "to": [
+          16.9,
+          20.7,
+          22
+        ],
+        "color": "fireOrange",
+        "emissive": true
+      }
+    ],
+    [
+      {
+        "type": "cone",
+        "cx": 18.5,
+        "cy": 19.5,
+        "z0": 4,
+        "z1": 20,
+        "r0": 6.2,
+        "r1": 0.8,
+        "color": "fireRed",
+        "emissive": true
+      },
+      {
+        "type": "cone",
+        "cx": 20.8,
+        "cy": 17.3,
+        "z0": 5,
+        "z1": 16,
+        "r0": 4.2,
+        "r1": 0.6,
+        "color": "fireOrange",
+        "emissive": true
+      },
+      {
+        "type": "cone",
+        "cx": 20.3,
+        "cy": 19.5,
+        "z0": 4,
+        "z1": 15,
+        "r0": 4.4,
+        "r1": 0.6,
+        "color": "fireOrange",
+        "emissive": true
+      },
+      {
+        "type": "ellipsoid",
+        "center": [
+          19.5,
+          19.5,
+          8
+        ],
+        "radius": [
+          3.2,
+          3.2,
+          3.8
+        ],
+        "color": "fireCore",
+        "emissive": true
+      },
+      {
+        "type": "box",
+        "from": [
+          19.5,
+          17.1,
+          22
+        ],
+        "to": [
+          20.5,
+          18.1,
+          23
+        ],
+        "color": "fireCore",
+        "emissive": true
+      },
+      {
+        "type": "box",
+        "from": [
+          19.5,
+          21.9,
+          24
+        ],
+        "to": [
+          19.5,
+          21.9,
+          25
+        ],
+        "color": "fireOrange",
+        "emissive": true
+      }
+    ],
+    [
+      {
+        "type": "cone",
+        "cx": 19,
+        "cy": 18.6,
+        "z0": 4,
+        "z1": 22.2,
+        "r0": 6.2,
+        "r1": 0.8,
+        "color": "fireRed",
+        "emissive": true
+      },
+      {
+        "type": "cone",
+        "cx": 22,
+        "cy": 19.5,
+        "z0": 5,
+        "z1": 14.7,
+        "r0": 4.2,
+        "r1": 0.6,
+        "color": "fireOrange",
+        "emissive": true
+      },
+      {
+        "type": "cone",
+        "cx": 19.9,
+        "cy": 20.2,
+        "z0": 4,
+        "z1": 16.8,
+        "r0": 4.4,
+        "r1": 0.6,
+        "color": "fireOrange",
+        "emissive": true
+      },
+      {
+        "type": "ellipsoid",
+        "center": [
+          19.5,
+          19.5,
+          8
+        ],
+        "radius": [
+          3.2,
+          3.2,
+          3.8
+        ],
+        "color": "fireCore",
+        "emissive": true
+      },
+      {
+        "type": "box",
+        "from": [
+          16.9,
+          18.3,
+          25
+        ],
+        "to": [
+          17.9,
+          19.3,
+          26
+        ],
+        "color": "fireCore",
+        "emissive": true
+      },
+      {
+        "type": "box",
+        "from": [
+          22.1,
+          20.7,
+          18
+        ],
+        "to": [
+          22.1,
+          20.7,
+          19
+        ],
+        "color": "fireOrange",
+        "emissive": true
+      }
+    ],
+    [
+      {
+        "type": "cone",
+        "cx": 20.1,
+        "cy": 18.6,
+        "z0": 4,
+        "z1": 17.8,
+        "r0": 6.2,
+        "r1": 0.8,
+        "color": "fireRed",
+        "emissive": true
+      },
+      {
+        "type": "cone",
+        "cx": 20.7,
+        "cy": 21.7,
+        "z0": 5,
+        "z1": 17.3,
+        "r0": 4.2,
+        "r1": 0.6,
+        "color": "fireOrange",
+        "emissive": true
+      },
+      {
+        "type": "cone",
+        "cx": 19.1,
+        "cy": 20.2,
+        "z0": 4,
+        "z1": 13.2,
+        "r0": 4.4,
+        "r1": 0.6,
+        "color": "fireOrange",
+        "emissive": true
+      },
+      {
+        "type": "ellipsoid",
+        "center": [
+          19.5,
+          19.5,
+          8
+        ],
+        "radius": [
+          3.2,
+          3.2,
+          3.8
+        ],
+        "color": "fireCore",
+        "emissive": true
+      },
+      {
+        "type": "box",
+        "from": [
+          16.9,
+          20.7,
+          28
+        ],
+        "to": [
+          17.9,
+          21.7,
+          29
+        ],
+        "color": "fireCore",
+        "emissive": true
+      },
+      {
+        "type": "box",
+        "from": [
+          22.1,
+          18.3,
+          21
+        ],
+        "to": [
+          22.1,
+          18.3,
+          22
+        ],
+        "color": "fireOrange",
+        "emissive": true
+      }
+    ]
+  ]
+}

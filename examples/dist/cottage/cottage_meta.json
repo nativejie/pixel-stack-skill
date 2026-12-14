@@ -1,0 +1,47 @@
+{
+  "name": "cottage",
+  "kit": "1.2",
+  "sliceWidth": 60,
+  "sliceHeight": 60,
+  "layers": 52,
+  "frames": 1,
+  "lights": 16,
+  "fps": 8,
+  "stripWidth": 3120,
+  "stripHeight": 960,
+  "stripImage": "cottage_strip.png",
+  "emissiveImage": "cottage_emissive.png",
+  "shadowImage": "cottage_shadow.png",
+  "defaultScale": 5,
+  "defaultHover": 0,
+  "glowLayers": [
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "previewImage": "cottage_preview.png",
+  "directions": {
+    "image": "cottage_dirs16.png",
+    "count": 16,
+    "rows": 1,
+    "cellWidth": 78,
+    "cellHeight": 77,
+    "anchorX": 39,
+    "anchorY": 54,
+    "order": "第 0 列车头朝屏幕上方（背对镜头），往右每列顺时针转 360/count 度"
+  },
+  "stats": {
+    "solidVoxels": 56138,
+    "emissiveVoxels": 304
+  },
+  "qa": {
+    "ok": true,
+    "notes": [],
+    "parts": 1,
+    "brightness": 131
+  }
+}

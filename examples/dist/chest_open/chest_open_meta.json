@@ -1,6 +1,6 @@
 {
   "name": "chest_open",
-  "kit": "1.1",
+  "kit": "1.2",
   "sliceWidth": 42,
   "sliceHeight": 46,
   "layers": 36,
@@ -53,6 +53,6 @@
     "ok": true,
     "notes": [],
     "parts": 1,
-    "brightness": 121
+    "brightness": 120
   }
 }

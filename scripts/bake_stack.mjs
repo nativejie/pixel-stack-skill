@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// pixel-stack-skill v1.1：配方（*.stack.json）或 3D 模型（.obj / .glb）→ 切片条 + 自检图 + 方向图。只要 Node 18+，不装任何包
+// pixel-stack-skill v1.2：配方（*.stack.json）或 3D 模型（.obj / .glb）→ 切片条 + 自检图 + 方向图。只要 Node 18+，不装任何包
 import fs from "node:fs";
 import path from "node:path";
 import { encodePNG } from "./lib/png.mjs";
@@ -7,7 +7,7 @@ import { checkRecipe, buildRecipe, inspect } from "./lib/voxel.mjs";
 import { parseOBJ, parseGLB, voxelize } from "./lib/mesh.mjs";
 import { analyse, shade, previewSheet, directionSheet } from "./lib/render.mjs";
 
-const HELP = `pixel-stack-skill v1.1
+const HELP = `pixel-stack-skill v1.2
   node scripts/bake_stack.mjs <配方.stack.json | 模型.obj | 模型.glb> [--out 目录]
 
   --lights 16     切片条里烤几个方向的光（默认：静态 16、多帧 8；1 = 光跟着模型转）
@@ -74,7 +74,7 @@ const glowLayers = []; for (let z = 0; z < sz; z++) if (grids.some((q) => q.meta
 const out = path.resolve(opt["--out"] || path.join(path.dirname(input), name)); fs.mkdirSync(out, { recursive: true });
 const save = (k, w, h, b) => { fs.writeFileSync(path.join(out, `${name}_${k}.png`), encodePNG(w, h, b)); return `${name}_${k}.png`; };
 const meta = {
-  name, kit: "1.1", sliceWidth: sx, sliceHeight: sy, layers: sz, frames: F, lights: L, fps: recipe.fps || 8, stripWidth: W, stripHeight: H,
+  name, kit: "1.2", sliceWidth: sx, sliceHeight: sy, layers: sz, frames: F, lights: L, fps: recipe.fps || 8, stripWidth: W, stripHeight: H,
   stripImage: save("strip", W, H, strip), emissiveImage: glowLayers.length ? save("emissive", W, sy * F, glow) : null, shadowImage: save("shadow", sx, sy, shadow),
   defaultScale: recipe.defaultScale || 5, defaultHover: recipe.defaultHover || 0,
 };

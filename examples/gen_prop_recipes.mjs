@@ -13,7 +13,7 @@ function makeChest() {
   const baseOps = [
     // 底部胡桃木箱体 (x: 6..35, y: 11..30, z: 1..15)
     { type: "box", from: [7, 12, 1], to: [34, 29, 14], color: "woodDark" },
-    { type: "box", from: [8, 11, 2], to: [33, 30, 13], color: "woodMid" },
+    { type: "box", from: [8, 11, 2], to: [33, 30, 13], color: "woodMid", texture: "wood" },
     // 掏空箱内，留厚实箱壁
     { type: "clearBox", from: [10, 14, 5], to: [31, 27, 15] },
     // 黄金四角包边 + 底框 + 顶沿包金

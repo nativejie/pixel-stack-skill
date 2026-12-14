@@ -1,4 +1,5 @@
 // 体素网格 + 配方图元。坐标：x 左右，y 前后（-y 是正面 / 车头），z 从下往上
+import { TEXTURES, texOf, applyTextures } from "./texture.mjs";
 export const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
 
 export class VoxelGrid {
@@ -6,7 +7,7 @@ export class VoxelGrid {
   idx(x, y, z) { return (z * this.sy + y) * this.sx + x; }
   inBounds(x, y, z) { return x >= 0 && x < this.sx && y >= 0 && y < this.sy && z >= 0 && z < this.sz; }
   get(x, y, z) { return this.inBounds(x, y, z) ? this.data[this.idx(x, y, z)] : 0; }
-  put(x, y, z, rgb, flags) { const i = this.idx(x, y, z); this.data[i] = rgb === null ? 0 : (0xff000000 | rgb) >>> 0; this.meta[i] = rgb === null ? 0 : flags; }
+  put(x, y, z, rgb, flags, tex = 0) { const i = this.idx(x, y, z); this.data[i] = rgb === null ? 0 : (0xff000000 | rgb) >>> 0; this.meta[i] = rgb === null ? 0 : flags; if (this.tex) this.tex[i] = rgb === null ? 0 : tex; }
 }
 
 const N = "number", P = "xyz";
@@ -16,7 +17,7 @@ const NEED = {
   taperBox: { cx: N, cy: N, z0: N, z1: N, rx0: N, ry0: N, rx1: N, ry1: N }, cone: { cx: N, cy: N, z0: N, z1: N, r0: N, r1: N },
   cylinderZ: { cx: N, cy: N, z0: N, z1: N, r: N }, cylinderY: { cx: N, y0: N, y1: N, cz: N, r: N }, cylinderX: { x0: N, x1: N, cy: N, cz: N, r: N },
 };
-const OPT = ["type", "color", "emissive", "metallic", "noAO", "mirrorX", "paint", "repeat", "radial", "hollow", "shiftX", "shiftY", "r", "round", "note"];
+const OPT = ["type", "color", "emissive", "metallic", "noAO", "mirrorX", "paint", "repeat", "radial", "hollow", "shiftX", "shiftY", "r", "round", "note", "texture"];
 const near = (s, list) => {
   const d = (a, b) => { const m = [...Array(a.length + 1)].map((_, i) => [i, ...Array(b.length).fill(0)]); for (let j = 1; j <= b.length; j++) m[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) m[i][j] = Math.min(m[i - 1][j] + 1, m[i][j - 1] + 1, m[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return m[a.length][b.length]; };
   const best = list.map((x) => [d(String(s).toLowerCase(), x.toLowerCase()), x]).sort((a, b) => a[0] - b[0])[0]; return best && best[0] <= 3 ? `，是不是想写 "${best[1]}"？` : `。可用：${list.join("、")}`;
@@ -32,6 +33,13 @@ export function checkRecipe(r) {
     for (const [k, kind] of Object.entries(need)) { const v = op[k]; if (kind === P ? !(Array.isArray(v) && v.length === 3 && v.every(okNum)) : !okNum(v)) e.push(`${at}（${op.type}）：缺 "${k}"${kind === P ? "，要写成 [x, y, z]" : "，要写数字"}`); }
     for (const k of Object.keys(op)) if (!(k in need) && !OPT.includes(k)) e.push(`${at}（${op.type}）：不认识字段 "${k}"${near(k, [...Object.keys(need), ...OPT])}`);
     if (op.type !== "clearBox" && !(op.color in pal) && !HEX.test(op.color || "")) e.push(`${at}（${op.type}）：色板里没有 "${op.color}"${near(op.color, Object.keys(pal))}`);
+    if (op.texture !== undefined) {
+      const t = texOf(op) || {}, names = Object.keys(TEXTURES);
+      if (!(t.name in TEXTURES)) e.push(`${at}（${op.type}）：${t.name ? `没有 "${t.name}" 这种花纹${near(t.name, names)}` : `"texture" 要写花纹名字，例如 "bricks"。可用：${names.join("、")}`}`);
+      for (const k of Object.keys(t)) if (!["name", "scale", "strength", "turn"].includes(k)) e.push(`${at}（${op.type}）：花纹里不认识 "${k}"，只有 name、scale、strength、turn`);
+      if (!(t.scale >= 0.5 && t.scale <= 4)) e.push(`${at}（${op.type}）：花纹的 "scale" 要在 0.5–4 之间`);
+      if (!(t.strength >= 0 && t.strength <= 2)) e.push(`${at}（${op.type}）：花纹的 "strength" 要在 0–2 之间`);
+    }
     if (op.repeat && !(op.repeat.n > 0 && Array.isArray(op.repeat.step) && op.repeat.step.length === 3)) e.push(`${at}："repeat" 要写成 { "n": 4, "step": [dx, dy, dz] }`);
     if (op.radial && !(op.radial.n > 0)) e.push(`${at}："radial" 要写成 { "n": 6, "cx": 中心x, "cy": 中心y }`);
   };
@@ -70,8 +78,10 @@ export function applyOps(grid, ops, palette = {}, tag = "ops") {
   (ops || []).forEach((op, i) => {
     const rgb = op.type === "clearBox" ? null : parseInt(String(palette[op.color] || op.color).replace("#", ""), 16);
     const flags = (op.emissive ? 1 : 0) | (op.metallic ? 2 : 0) | (op.noAO ? 4 : 0);
+    const t = op.type === "clearBox" ? null : texOf(op); let tex = 0;
+    if (t) { grid.tex ||= new Uint16Array(grid.data.length); grid.texOps ||= []; tex = grid.texOps.push({ op, t, seed: i * 13 + 1 }); }
     let out = 0, all = 0;
-    const set = (x, y, z) => { x = Math.round(x); y = Math.round(y); z = Math.round(z); all++; if (!grid.inBounds(x, y, z)) { out++; return; } if (op.paint && !grid.data[grid.idx(x, y, z)]) return; grid.put(x, y, z, rgb, flags); };
+    const set = (x, y, z) => { x = Math.round(x); y = Math.round(y); z = Math.round(z); all++; if (!grid.inBounds(x, y, z)) { out++; return; } if (op.paint && !grid.data[grid.idx(x, y, z)]) return; grid.put(x, y, z, rgb, flags, tex); };
     const mir = op.mirrorX ? (x, y, z) => { set(x, y, z); set(grid.sx - 1 - x, y, z); } : set;
     const rad = op.radial, cx = rad?.cx ?? (grid.sx - 1) / 2, cy = rad?.cy ?? (grid.sy - 1) / 2;
     const spin = !rad ? mir : (x, y, z) => { for (let k = 0; k < rad.n; k++) { const a = (k / rad.n) * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), sub = Math.abs(c * s) > 1e-6 ? [-0.25, 0.25] : [0]; for (const u of sub) for (const v of sub) { const dx = x + u - cx, dy = y + v - cy; mir(cx + dx * c - dy * s, cy + dx * s + dy * c, z); } } };
@@ -83,7 +93,7 @@ export function applyOps(grid, ops, palette = {}, tag = "ops") {
 
 export function buildRecipe(r) {
   const [sx, sy, sz] = r.size, lost = [], list = r.frames?.length ? r.frames : [null];
-  const grids = list.map((f, k) => { const g = new VoxelGrid(sx, sy, sz), a = applyOps(g, r.ops, r.palette); if (!k) lost.push(...a); if (f) lost.push(...applyOps(g, f, r.palette, `frames[${k}]`)); return g; });
+  const grids = list.map((f, k) => { const g = new VoxelGrid(sx, sy, sz), a = applyOps(g, r.ops, r.palette); if (!k) lost.push(...a); if (f) lost.push(...applyOps(g, f, r.palette, `frames[${k}]`)); applyTextures(g); return g; });
   return { grids, lost };
 }
 

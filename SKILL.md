@@ -7,7 +7,7 @@ description: >
   Build rotatable pixel-art vehicles, props and buildings without a 3D engine: voxel recipe or OBJ/GLB in, sprite-stack strips + 16-direction sprite sheets + QA sheet out, with Canvas 2D and Godot 4 runtimes.
 ---
 
-# 精灵堆叠套件 v1.1
+# 精灵堆叠套件 v1.2
 
 把一个东西横着切成几十层薄片，从下往上一层层叠着画，每层往上错开一点，看起来就是立体的；所有薄片一起转，它就能 360° 转。
 
@@ -15,7 +15,8 @@ description: >
 
 ## 做一个新东西
 
-1. **写配方**：`名字.stack.json`，格式和画法见 [references/voxel-recipe-spec.md](references/voxel-recipe-spec.md)。先抄一个最像的例子改：车看 `examples/ice_cream_truck`，船看 `pirate_ship`，建筑看 `shrine`，多帧动作看 `chest_open`。
+1. **写配方**：`名字.stack.json`，格式和画法见 [references/voxel-recipe-spec.md](references/voxel-recipe-spec.md)。先抄一个最像的例子改：车看 `examples/ice_cream_truck`，船看 `pirate_ship`，建筑看 `cottage`、`shrine`，多帧动作看 `chest_open`。
+   大块的墙、屋顶、地面、甲板、帆都加上花纹：`"texture": "bricks"`，有木板、砖、瓦、石头、草、树叶、铁皮、布、粗糙面九种。不加就是一整块纯色，像积木。
    手上有 3D 模型就跳过这步，直接拿 `.obj` / `.glb` 去烤。
 2. **烤**：
    ```bash

@@ -1,6 +1,6 @@
 {
   "name": "pirate_ship",
-  "kit": "1.1",
+  "kit": "1.2",
   "sliceWidth": 48,
   "sliceHeight": 60,
   "layers": 48,
@@ -44,6 +44,6 @@
     "ok": true,
     "notes": [],
     "parts": 1,
-    "brightness": 130
+    "brightness": 128
   }
 }

@@ -20,6 +20,10 @@ A check sheet with six views, `*_preview.png`. The agent looks at this image its
 
 ![Check sheet](docs/preview.png)
 
+Walls, roofs and ground do not have to be drawn block by block. Name a texture in the recipe and it is laid for you: wood, bricks, tiles, stone, grass, leaves, metal, cloth or rough.
+
+![A cottage and the nine textures](docs/textures.png)
+
 You also get the slice strip (`*_strip.png`), a ground shadow, a glow layer if anything lights up, and a `*_meta.json`.
 
 ## Install

@@ -46,7 +46,8 @@
         30,
         13
       ],
-      "color": "woodMid"
+      "color": "woodMid",
+      "texture": "wood"
     },
     {
       "type": "clearBox",

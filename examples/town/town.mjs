@@ -14,7 +14,7 @@ export async function load(base) {
 
 export function createTown(canvas, A) {
   const ctx = canvas.getContext("2d", { alpha: false }), G = ground(), mark = new Uint8Array(N * N), things = layout().map((o) => ({ ...o, a: A[o.name], rot: (o.q * PI) / 2, seed: hash(o.x, o.y, 9) }));
-  let W = 0, HH = 0, S = 3, zoom = 0, img, px, light, lamp, sea = 0, t = 0;
+  let W = 0, HH = 0, S = 3, zoom = 0, lastDt = 1 / 60, img, px, light, lamp, sea = 0, t = 0;
   const S0 = (o) => SOLID[o.name] ?? SOFT[o.name]; // 碰撞框，转 90 度就把长宽换一下
   for (const o of things) { const b = [S0(o)].flat(); o.hw = b[0]; o.hh = b[1] ?? b[0]; if (o.q % 2) [o.hw, o.hh] = [o.hh, o.hw]; o.soft = SOFT[o.name]?.[2]; o.tall = !!SOLID[o.name]; }
   const cam = { x: 0, y: 0, k: 2, to: 2, wait: 0, c: 1, s: 0, sx: 0, sy: 0, a: 0 };
@@ -117,7 +117,7 @@ export function createTown(canvas, A) {
 
   // ---------- 每一帧 ----------
   function step(dt) {
-    t += dt; sea += dt * (1 + sky.rain); if (cam.k !== cam.to && (cam.wait -= dt) <= 0) { cam.k += Math.sign(cam.to - cam.k); cam.wait = 0.05; }
+    lastDt = dt; t += dt; sea += dt * (1 + sky.rain); if (cam.k !== cam.to && (cam.wait -= dt) <= 0) { cam.k += Math.sign(cam.to - cam.k); cam.wait = 0.05; }
     if (sky.to !== null) { const d = (sky.to - sky.hour + 24) % 24; if (d < 0.08) { sky.hour = sky.to; sky.to = null; } else sky.hour = (sky.hour + Math.min(d, dt * Math.max(2.5, d * 2.2))) % 24; } else if (sky.flow) sky.hour = (sky.hour + dt / 11) % 24;
     const go = (a, b, v) => a + clamp(b - a, -v * dt, v * dt); sky.rain = go(sky.rain, +(sky.weather === "rain"), 0.8); sky.snow = go(sky.snow, +(sky.weather === "snow"), 0.8); sky.wet = go(sky.wet, sky.rain > 0.3 ? 1 : 0, sky.rain > 0.3 ? 0.28 : 0.09); sky.cover = go(sky.cover, sky.snow > 0.3 ? 1 : 0, sky.snow > 0.3 ? 0.2 : 0.16); unmark();
     if (!state.auto && !input.x && !input.y && !input.aim) { state.idle += dt; if (state.idle > 25) { state.auto = true; state.way = near(); } } else state.idle = 0;
@@ -142,12 +142,16 @@ export function createTown(canvas, A) {
   const beam = (a) => { const k = ((Math.round((a / TAU) * 64) % 64) + 64) % 64; if (!beams.has(k)) { const R = 96, c = make(R * 2, R * 2), g = c.getContext("2d"), d = g.createImageData(R * 2, R * 2), h = (k / 64) * TAU; for (let y = 0; y < R * 2; y++) for (let x = 0; x < R * 2; x++) { const gx = x - R, gy = (y - R) / TILT, r = Math.hypot(gx, gy), f = Math.abs(turn(Math.atan2(gy, gx) - h)), q = (1 - r / 92) * clamp(1.5 - f / 0.3, 0, 1); if (q <= 0 || r < 5) continue; const v = Math.ceil(q * 6 + (((x + y) & 1) - 0.5) * 0.4) / 6, i = (y * R * 2 + x) * 4; d.data[i] = 255; d.data[i + 1] = 226; d.data[i + 2] = 160; d.data[i + 3] = clamp(v, 0, 1) * 235; } g.putImageData(d, 0, 0); beams.set(k, c); } return beams.get(k); };
 
   function draw() {
-    cam.a = (cam.k * TAU) / 16; cam.c = Math.cos(cam.a); cam.s = Math.sin(cam.a); const look = 0.32, tx = me.x + me.vx * look, ty = me.y + me.vy * look; cam.x = cam.x === undefined ? tx : mix(cam.x, tx, 0.07); cam.y = mix(cam.y, ty, 0.07); cam.sx = Math.round(cam.x * cam.c - cam.y * cam.s); cam.sy = Math.round((cam.x * cam.s + cam.y * cam.c) * TILT - (me.hover || 0) * 0.5);
+    cam.a = (cam.k * TAU) / 16; cam.c = Math.cos(cam.a); cam.s = Math.sin(cam.a); const look = 0.32, tx = me.x + me.vx * look, ty = me.y + me.vy * look; const hold = (o, v) => (o === undefined || Math.abs(v - o) > 0.8 ? Math.round(v) : o), f = 1 - Math.exp(-lastDt * 4.4); cam.x = cam.x === undefined ? tx : mix(cam.x, tx, f); cam.y = mix(cam.y, ty, f); // 跟车快慢按时间算，60 帧、120 帧的屏一样
+    // 地面只跟镜头自己取整（镜头是平滑的，地面就只往一个方向一格一格走）；车在屏上的位置单独算，偏移量在整数附近抖时不跟着变，差够 0.8 像素才挪一格。
+    // 以前车和镜头各自取整，车相对地面一秒来回跳二十几次，窗口一大（一像素放成六七个屏幕像素）就是满屏晃
+    const kx = cam.x * cam.c - cam.y * cam.s, ky = (cam.x * cam.s + cam.y * cam.c) * TILT - (me.hover || 0) * 0.5; cam.sx = Math.round(kx); cam.sy = Math.round(ky);
+    cam.ox = hold(cam.ox, me.x * cam.c - me.y * cam.s - kx); cam.oy = hold(cam.oy, (me.x * cam.s + me.y * cam.c) * TILT - ky);
     const amb = ambient(), lit = clamp((205 - (amb[0] + amb[1] + amb[2]) / 3) / 60, 0, 1); sky.lit = lit; paint();
-    const show = []; const see = (a, x, y, h, o = {}) => { const [sx, sy] = toS(x, y); if (sx < -110 || sx > W + 110 || sy < -60 || sy > HH + 130) return; const n = a.meta.directions.count; show.push({ a, x: sx, y: sy, sort: o.car && o.hover > 20 ? sy + 70 : sy, ang: Math.round(((h + cam.a) / TAU) * n) * (TAU / n), ...o }); };
+    const show = []; const see = (a, x, y, h, o = {}) => { const [sx, sy] = o.at || toS(x, y); if (sx < -110 || sx > W + 110 || sy < -60 || sy > HH + 130) return; const n = a.meta.directions.count; show.push({ a, x: sx, y: sy, sort: o.car && o.hover > 20 ? sy + 70 : sy, ang: Math.round(((h + cam.a) / TAU) * n) * (TAU / n), ...o }); };
     for (const o of things) see(o.a, o.x, o.y, o.rot, { o, frame: o.a.meta.frames > 1 ? (o.name === "fountain" && sky.cover > 0.5 ? 0 : Math.floor(t * o.a.meta.fps) % o.a.meta.frames) : 0 });
     for (const n of npc) see(A[n.kind], n.x, n.y, n.h + PI / 2, { car: n }); for (const b of train.cars) see(A[b.name], b.x, b.y, b.h + PI / 2, { car: b.name === "steam_train" ? b : null, item: b.name }); see(A.pirate_ship, ship.x, ship.y, ship.h + PI / 2, { item: "pirate_ship", dip: Math.round(Math.sin(t * 1.4)) }); for (const f of folk) see(A.fox_walk, f.x, f.y, f.h + PI / 2, { frame: Math.floor(t * 10 + f.d) % 8, hover: Math.max(0, Math.round(f.z)), item: "fox_walk" });
-    see(A[me.kind], me.x, me.y, me.h + PI / 2, { hero: true, car: me, hover: Math.round(me.hover) }); const hero = show.at(-1);
+    see(A[me.kind], me.x, me.y, me.h + PI / 2, { at: [Math.round(cam.ox + W / 2), Math.round(cam.oy + HH / 2)], hero: true, car: me, hover: Math.round(me.hover) }); const hero = show.at(-1);
     for (const b of bits) { const [x, y] = toS(b.x, b.y); if (x > -9 && x < W + 9 && y > -9 && y < HH + 60) show.push({ bit: b, x, y: y - Math.round(b.z * UP), sort: y }); }
     const q = { scale: 1 }; for (const s of show) if (!s.bit && !s.o?.bits) drawDirection(ctx, s.a, { ...q, x: s.x, y: s.y + (s.dip || 0), angle: s.ang, frame: s.frame || 0, hover: s.hover || 0, only: "shadow" });
     show.sort((a, b) => a.sort - b.sort || (a.hero ? 1 : 0)); const night = lit > 0.01; if (night) lamp.clearRect(0, 0, W, HH); const snow = clamp(sky.cover * 1.5 - 0.25, 0, 1);
